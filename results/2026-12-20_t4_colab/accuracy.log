@@ -1,0 +1,6 @@
+accuracy  1024x 1024x 1024 cublas    rms rel err 2.079e-04  max abs err 6.269e-02  max err/bound 0.2756  over bound 0
+accuracy  1024x 1024x 1024 tck-auto  rms rel err 2.079e-04  max abs err 6.269e-02  max err/bound 0.2756  over bound 0
+accuracy  2048x 2048x 8192 cublas    rms rel err 2.934e-04  max abs err 2.839e-01  max err/bound 0.0272  over bound 0
+accuracy  2048x 2048x 8192 tck-auto  rms rel err 2.075e-04  max abs err 1.305e-01  max err/bound 0.0127  over bound 0
+accuracy  4096x 4096x 4096 cublas    rms rel err 2.078e-04  max abs err 1.265e-01  max err/bound 0.0483  over bound 0
+accuracy  4096x 4096x 4096 tck-auto  rms rel err 2.078e-04  max abs err 1.265e-01  max err/bound 0.0483  over bound 0

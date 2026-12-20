@@ -1,0 +1,11 @@
+KILLED        b-fragment-order   (FAIL  square 256                                   auto                   32349 mismatches (first at row 0 col)
+KILLED        a-fragment-k-half   (FAIL  square 256                                   auto                   64736 mismatches (first at row 0 col)
+KILLED        missing-pipeline-barrier   (FAIL  square 256                                   auto                   38389 mismatches (first at row 0 col)
+KILLED        raster-mapping   (FAIL  square 1024, wide range (FP16 rounding on store) auto                   917504 mismatches (first at row )
+KILLED        row-predicate-dropped   (FAIL  ragged edges 129x136x72                      auto                   status 'success', cuda 'unspecified )
+KILLED        scalar-column-overread   (FAIL  poisoned padding, scalar path 100x72x37      auto                   7128 mismatches (first at row 0 col )
+KILLED        epilogue-row-bound   (FAIL  ragged edges 129x136x72                      auto                   0 mismatches (first at row -1 col -1)
+KILLED        reads-c-when-beta-zero   (FAIL  square 256                                   auto                   65536 mismatches (first at row 0 col)
+KILLED        int32-row-offset   (/tmp/tmp.7Jqg6m1j8t/int32-row-offset/tests/test_hgemm.cu:438: cudaDeviceSynchronize() failed: an illegal memor)
+KILLED        vector-path-misaligned   (FAIL  misaligned A (+1 element)                    exercises the scalar load path)
+mutants survived: 0

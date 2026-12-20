@@ -1,0 +1,44 @@
+[05:46:57] phase build
+[05:47:29] phase test
+411 checks, 0 failed
+[05:47:30] phase sanitize
+[05:47:32] memcheck: ========= ERROR SUMMARY: 0 errors
+[05:48:04] racecheck: ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+[05:48:05] synccheck: ========= ERROR SUMMARY: 0 errors
+[05:48:07] initcheck: ========= ERROR SUMMARY: 0 errors
+[05:48:07] phase big
+6 checks, 0 failed
+[05:48:08] phase mutation
+KILLED        b-fragment-order   (FAIL  square 256                                   auto                   32349 mismatches (first at row 0 col)
+KILLED        a-fragment-k-half   (FAIL  square 256                                   auto                   64736 mismatches (first at row 0 col)
+KILLED        missing-pipeline-barrier   (FAIL  square 256                                   auto                   38389 mismatches (first at row 0 col)
+KILLED        raster-mapping   (FAIL  square 1024, wide range (FP16 rounding on store) auto                   917504 mismatches (first at row )
+KILLED        row-predicate-dropped   (FAIL  ragged edges 129x136x72                      auto                   status 'success', cuda 'unspecified )
+KILLED        scalar-column-overread   (FAIL  poisoned padding, scalar path 100x72x37      auto                   7128 mismatches (first at row 0 col )
+KILLED        epilogue-row-bound   (FAIL  ragged edges 129x136x72                      auto                   0 mismatches (first at row -1 col -1)
+KILLED        reads-c-when-beta-zero   (FAIL  square 256                                   auto                   65536 mismatches (first at row 0 col)
+KILLED        int32-row-offset   (/tmp/tmp.7Jqg6m1j8t/int32-row-offset/tests/test_hgemm.cu:438: cudaDeviceSynchronize() failed: an illegal memor)
+KILLED        vector-path-misaligned   (FAIL  misaligned A (+1 element)                    exercises the scalar load path)
+mutants survived: 0
+[05:53:05] phase bench
+[05:54:31] phase accuracy
+accuracy  1024x 1024x 1024 cublas    rms rel err 2.079e-04  max abs err 6.269e-02  max err/bound 0.2756  over bound 0
+accuracy  1024x 1024x 1024 tck-auto  rms rel err 2.079e-04  max abs err 6.269e-02  max err/bound 0.2756  over bound 0
+accuracy  2048x 2048x 8192 cublas    rms rel err 2.934e-04  max abs err 2.839e-01  max err/bound 0.0272  over bound 0
+accuracy  2048x 2048x 8192 tck-auto  rms rel err 2.075e-04  max abs err 1.305e-01  max err/bound 0.0127  over bound 0
+accuracy  4096x 4096x 4096 cublas    rms rel err 2.078e-04  max abs err 1.265e-01  max err/bound 0.0483  over bound 0
+accuracy  4096x 4096x 4096 tck-auto  rms rel err 2.078e-04  max abs err 1.265e-01  max err/bound 0.0483  over bound 0
+[05:54:36] phase profile
+profiled kernels: 23
+[05:55:21] phase fixedclock
+fixed-clock shapes: 20
+[05:56:38] phase clocks
+lock  none:  17.2 TFLOPS, SM clock min/median/max 480/495/510 MHz, power median 66.2 W, temperature 74-76 C, throttle reasons ['0x0000000000000004']
+lock  1590:  16.0 TFLOPS, SM clock min/median/max 450/450/465 MHz, power median 65.5 W, temperature 78-80 C, throttle reasons ['0x0000000000000004']
+lock  1200:  16.0 TFLOPS, SM clock min/median/max 420/435/450 MHz, power median 65.2 W, temperature 80-81 C, throttle reasons ['0x0000000000000004']
+lock   900:  17.0 TFLOPS, SM clock min/median/max 450/465/480 MHz, power median 65.8 W, temperature 77-78 C, throttle reasons ['0x0000000000000004']
+lock   600:  17.4 TFLOPS, SM clock min/median/max 480/480/495 MHz, power median 65.9 W, temperature 75-76 C, throttle reasons ['0x0000000000000004']
+lock   495:  17.3 TFLOPS, SM clock min/median/max 480/480/495 MHz, power median 65.9 W, temperature 75-76 C, throttle reasons ['0x0000000000000004']
+[05:58:08] phase python
+76 passed in 2.22s
+[05:59:21] done

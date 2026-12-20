@@ -1,0 +1,329 @@
+========= COMPUTE-SANITIZER
+device: Tesla T4 (sm_75, 40 SMs), runtime 13000, driver 13000, quick
+PASS  validation: negative m                               -> invalid value
+PASS  validation: k above INT32_MAX                        -> invalid value
+PASS  validation: lda < k                                  -> invalid value
+PASS  validation: ldb < n                                  -> invalid value
+PASS  validation: ldc < n                                  -> invalid value
+PASS  validation: null A                                   -> invalid value
+PASS  validation: null C                                   -> invalid value
+PASS  validation: A not 2-byte aligned                     -> invalid value
+PASS  validation: A in host memory                         -> pointer is not device memory of the current device
+PASS  validation: C in host memory                         -> pointer is not device memory of the current device
+PASS  validation: C == A                                   -> output overlaps an input
+PASS  validation: C overlaps the tail of B                 -> output overlaps an input
+PASS  validation: lda overflows the extent                 -> invalid value
+PASS  validation: C extent past the allocation end         -> pointer is not device memory of the current device
+PASS  validation: unknown algorithm                        -> invalid value
+PASS  validation: raster_group 0                           -> invalid value
+PASS  validation: m = 0 with null pointers                 -> success
+PASS  validation: n = 0 with null pointers                 -> success
+PASS  validation: alpha = 0 with null A and B              -> success
+PASS  validation: k = 0 with null A and B                  -> success
+PASS  validation: managed memory after rejected calls      -> success, 0 wrong
+PASS  NaN/Inf propagation 64x64x64 auto                   0 wrong
+PASS  NaN/Inf propagation 64x64x64 naive                  0 wrong
+PASS  NaN/Inf propagation 64x64x64 wmma                   0 wrong
+PASS  NaN/Inf propagation 64x64x64 mma128x128             0 wrong
+PASS  NaN/Inf propagation 64x64x64 mma128x256             0 wrong
+PASS  NaN/Inf propagation 64x64x64 mma256x128             0 wrong
+PASS  NaN/Inf propagation 64x64x64 mma64x64               0 wrong
+PASS  NaN/Inf propagation 64x64x64 mma128x128w8           0 wrong
+PASS  NaN/Inf propagation 64x64x64 mma128x128-noswizzle   0 wrong
+PASS  NaN/Inf propagation 64x64x64 mma128x128-1stage      0 wrong
+PASS  NaN/Inf propagation 65x63x61 auto                   0 wrong
+PASS  NaN/Inf propagation 65x63x61 naive                  0 wrong
+PASS  NaN/Inf propagation 65x63x61 wmma                   0 wrong
+PASS  NaN/Inf propagation 65x63x61 mma128x128             0 wrong
+PASS  NaN/Inf propagation 65x63x61 mma128x256             0 wrong
+PASS  NaN/Inf propagation 65x63x61 mma256x128             0 wrong
+PASS  NaN/Inf propagation 65x63x61 mma64x64               0 wrong
+PASS  NaN/Inf propagation 65x63x61 mma128x128w8           0 wrong
+PASS  NaN/Inf propagation 65x63x61 mma128x128-noswizzle   0 wrong
+PASS  NaN/Inf propagation 65x63x61 mma128x128-1stage      0 wrong
+PASS  tile-sized 128x128x32                        exercises the vector load path
+PASS  tile-sized 128x128x32                        auto                   bit-exact
+PASS  tile-sized 128x128x32                        naive                  bit-exact
+PASS  tile-sized 128x128x32                        wmma                   bit-exact
+PASS  tile-sized 128x128x32                        mma128x128             bit-exact
+PASS  tile-sized 128x128x32                        mma128x256             bit-exact
+PASS  tile-sized 128x128x32                        mma256x128             bit-exact
+PASS  tile-sized 128x128x32                        mma64x64               bit-exact
+PASS  tile-sized 128x128x32                        mma128x128w8           bit-exact
+PASS  tile-sized 128x128x32                        mma128x128-noswizzle   bit-exact
+PASS  tile-sized 128x128x32                        mma128x128-1stage      bit-exact
+PASS  square 256                                   exercises the vector load path
+PASS  square 256                                   auto                   bit-exact
+PASS  square 256                                   naive                  bit-exact
+PASS  square 256                                   wmma                   bit-exact
+PASS  square 256                                   mma128x128             bit-exact
+PASS  square 256                                   mma128x256             bit-exact
+PASS  square 256                                   mma256x128             bit-exact
+PASS  square 256                                   mma64x64               bit-exact
+PASS  square 256                                   mma128x128w8           bit-exact
+PASS  square 256                                   mma128x128-noswizzle   bit-exact
+PASS  square 256                                   mma128x128-1stage      bit-exact
+PASS  ragged edges 129x136x72                      exercises the vector load path
+PASS  ragged edges 129x136x72                      auto                   bit-exact
+PASS  ragged edges 129x136x72                      naive                  bit-exact
+PASS  ragged edges 129x136x72                      wmma                   bit-exact
+PASS  ragged edges 129x136x72                      mma128x128             bit-exact
+PASS  ragged edges 129x136x72                      mma128x256             bit-exact
+PASS  ragged edges 129x136x72                      mma256x128             bit-exact
+PASS  ragged edges 129x136x72                      mma64x64               bit-exact
+PASS  ragged edges 129x136x72                      mma128x128w8           bit-exact
+PASS  ragged edges 129x136x72                      mma128x128-noswizzle   bit-exact
+PASS  ragged edges 129x136x72                      mma128x128-1stage      bit-exact
+PASS  gemv-like 1x512x512                          exercises the vector load path
+PASS  gemv-like 1x512x512                          auto                   bit-exact
+PASS  gemv-like 1x512x512                          naive                  bit-exact
+PASS  gemv-like 1x512x512                          wmma                   bit-exact
+PASS  gemv-like 1x512x512                          mma128x128             bit-exact
+PASS  gemv-like 1x512x512                          mma128x256             bit-exact
+PASS  gemv-like 1x512x512                          mma256x128             bit-exact
+PASS  gemv-like 1x512x512                          mma64x64               bit-exact
+PASS  gemv-like 1x512x512                          mma128x128w8           bit-exact
+PASS  gemv-like 1x512x512                          mma128x128-noswizzle   bit-exact
+PASS  gemv-like 1x512x512                          mma128x128-1stage      bit-exact
+PASS  tall-skinny 4096x8x8                         exercises the vector load path
+PASS  tall-skinny 4096x8x8                         auto                   bit-exact
+PASS  tall-skinny 4096x8x8                         naive                  bit-exact
+PASS  tall-skinny 4096x8x8                         wmma                   bit-exact
+PASS  tall-skinny 4096x8x8                         mma128x128             bit-exact
+PASS  tall-skinny 4096x8x8                         mma128x256             bit-exact
+PASS  tall-skinny 4096x8x8                         mma256x128             bit-exact
+PASS  tall-skinny 4096x8x8                         mma64x64               bit-exact
+PASS  tall-skinny 4096x8x8                         mma128x128w8           bit-exact
+PASS  tall-skinny 4096x8x8                         mma128x128-noswizzle   bit-exact
+PASS  tall-skinny 4096x8x8                         mma128x128-1stage      bit-exact
+PASS  single k chunk 200x64x8                      exercises the vector load path
+PASS  single k chunk 200x64x8                      auto                   bit-exact
+PASS  single k chunk 200x64x8                      naive                  bit-exact
+PASS  single k chunk 200x64x8                      wmma                   bit-exact
+PASS  single k chunk 200x64x8                      mma128x128             bit-exact
+PASS  single k chunk 200x64x8                      mma128x256             bit-exact
+PASS  single k chunk 200x64x8                      mma256x128             bit-exact
+PASS  single k chunk 200x64x8                      mma64x64               bit-exact
+PASS  single k chunk 200x64x8                      mma128x128w8           bit-exact
+PASS  single k chunk 200x64x8                      mma128x128-noswizzle   bit-exact
+PASS  single k chunk 200x64x8                      mma128x128-1stage      bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           exercises the vector load path
+PASS  padded lda/ldb, odd ldc 200x192x96           auto                   bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           naive                  bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           wmma                   bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           mma128x128             bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           mma128x256             bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           mma256x128             bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           mma64x64               bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           mma128x128w8           bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           mma128x128-noswizzle   bit-exact
+PASS  padded lda/ldb, odd ldc 200x192x96           mma128x128-1stage      bit-exact
+PASS  alpha 0.5 beta -2                            exercises the vector load path
+PASS  alpha 0.5 beta -2                            auto                   bit-exact
+PASS  alpha 0.5 beta -2                            naive                  bit-exact
+PASS  alpha 0.5 beta -2                            wmma                   bit-exact
+PASS  alpha 0.5 beta -2                            mma128x128             bit-exact
+PASS  alpha 0.5 beta -2                            mma128x256             bit-exact
+PASS  alpha 0.5 beta -2                            mma256x128             bit-exact
+PASS  alpha 0.5 beta -2                            mma64x64               bit-exact
+PASS  alpha 0.5 beta -2                            mma128x128w8           bit-exact
+PASS  alpha 0.5 beta -2                            mma128x128-noswizzle   bit-exact
+PASS  alpha 0.5 beta -2                            mma128x128-1stage      bit-exact
+PASS  alpha -1 beta 1, ragged                      exercises the vector load path
+PASS  alpha -1 beta 1, ragged                      auto                   bit-exact
+PASS  alpha -1 beta 1, ragged                      naive                  bit-exact
+PASS  alpha -1 beta 1, ragged                      wmma                   bit-exact
+PASS  alpha -1 beta 1, ragged                      mma128x128             bit-exact
+PASS  alpha -1 beta 1, ragged                      mma128x256             bit-exact
+PASS  alpha -1 beta 1, ragged                      mma256x128             bit-exact
+PASS  alpha -1 beta 1, ragged                      mma64x64               bit-exact
+PASS  alpha -1 beta 1, ragged                      mma128x128w8           bit-exact
+PASS  alpha -1 beta 1, ragged                      mma128x128-noswizzle   bit-exact
+PASS  alpha -1 beta 1, ragged                      mma128x128-1stage      bit-exact
+PASS  misaligned C (+1 element)                    exercises the vector load path
+PASS  misaligned C (+1 element)                    auto                   bit-exact
+PASS  misaligned C (+1 element)                    naive                  bit-exact
+PASS  misaligned C (+1 element)                    wmma                   bit-exact
+PASS  misaligned C (+1 element)                    mma128x128             bit-exact
+PASS  misaligned C (+1 element)                    mma128x256             bit-exact
+PASS  misaligned C (+1 element)                    mma256x128             bit-exact
+PASS  misaligned C (+1 element)                    mma64x64               bit-exact
+PASS  misaligned C (+1 element)                    mma128x128w8           bit-exact
+PASS  misaligned C (+1 element)                    mma128x128-noswizzle   bit-exact
+PASS  misaligned C (+1 element)                    mma128x128-1stage      bit-exact
+PASS  1x1x1                                        exercises the scalar load path
+PASS  1x1x1                                        auto                   bit-exact
+PASS  1x1x1                                        naive                  bit-exact
+PASS  1x1x1                                        wmma                   bit-exact
+PASS  1x1x1                                        mma128x128             bit-exact
+PASS  1x1x1                                        mma128x256             bit-exact
+PASS  1x1x1                                        mma256x128             bit-exact
+PASS  1x1x1                                        mma64x64               bit-exact
+PASS  1x1x1                                        mma128x128w8           bit-exact
+PASS  1x1x1                                        mma128x128-noswizzle   bit-exact
+PASS  1x1x1                                        mma128x128-1stage      bit-exact
+PASS  7x5x3                                        exercises the scalar load path
+PASS  7x5x3                                        auto                   bit-exact
+PASS  7x5x3                                        naive                  bit-exact
+PASS  7x5x3                                        wmma                   bit-exact
+PASS  7x5x3                                        mma128x128             bit-exact
+PASS  7x5x3                                        mma128x256             bit-exact
+PASS  7x5x3                                        mma256x128             bit-exact
+PASS  7x5x3                                        mma64x64               bit-exact
+PASS  7x5x3                                        mma128x128w8           bit-exact
+PASS  7x5x3                                        mma128x128-noswizzle   bit-exact
+PASS  7x5x3                                        mma128x128-1stage      bit-exact
+PASS  17x33x65                                     exercises the scalar load path
+PASS  17x33x65                                     auto                   bit-exact
+PASS  17x33x65                                     naive                  bit-exact
+PASS  17x33x65                                     wmma                   bit-exact
+PASS  17x33x65                                     mma128x128             bit-exact
+PASS  17x33x65                                     mma128x256             bit-exact
+PASS  17x33x65                                     mma256x128             bit-exact
+PASS  17x33x65                                     mma64x64               bit-exact
+PASS  17x33x65                                     mma128x128w8           bit-exact
+PASS  17x33x65                                     mma128x128-noswizzle   bit-exact
+PASS  17x33x65                                     mma128x128-1stage      bit-exact
+PASS  129x129x129                                  exercises the scalar load path
+PASS  129x129x129                                  auto                   bit-exact
+PASS  129x129x129                                  naive                  bit-exact
+PASS  129x129x129                                  wmma                   bit-exact
+PASS  129x129x129                                  mma128x128             bit-exact
+PASS  129x129x129                                  mma128x256             bit-exact
+PASS  129x129x129                                  mma256x128             bit-exact
+PASS  129x129x129                                  mma64x64               bit-exact
+PASS  129x129x129                                  mma128x128w8           bit-exact
+PASS  129x129x129                                  mma128x128-noswizzle   bit-exact
+PASS  129x129x129                                  mma128x128-1stage      bit-exact
+PASS  255x257x259                                  exercises the scalar load path
+PASS  255x257x259                                  auto                   bit-exact
+PASS  255x257x259                                  naive                  bit-exact
+PASS  255x257x259                                  wmma                   bit-exact
+PASS  255x257x259                                  mma128x128             bit-exact
+PASS  255x257x259                                  mma128x256             bit-exact
+PASS  255x257x259                                  mma256x128             bit-exact
+PASS  255x257x259                                  mma64x64               bit-exact
+PASS  255x257x259                                  mma128x128w8           bit-exact
+PASS  255x257x259                                  mma128x128-noswizzle   bit-exact
+PASS  255x257x259                                  mma128x128-1stage      bit-exact
+PASS  misaligned A (+1 element)                    exercises the scalar load path
+PASS  misaligned A (+1 element)                    auto                   bit-exact
+PASS  misaligned A (+1 element)                    naive                  bit-exact
+PASS  misaligned A (+1 element)                    wmma                   bit-exact
+PASS  misaligned A (+1 element)                    mma128x128             bit-exact
+PASS  misaligned A (+1 element)                    mma128x256             bit-exact
+PASS  misaligned A (+1 element)                    mma256x128             bit-exact
+PASS  misaligned A (+1 element)                    mma64x64               bit-exact
+PASS  misaligned A (+1 element)                    mma128x128w8           bit-exact
+PASS  misaligned A (+1 element)                    mma128x128-noswizzle   bit-exact
+PASS  misaligned A (+1 element)                    mma128x128-1stage      bit-exact
+PASS  misaligned B (+3 elements)                   exercises the scalar load path
+PASS  misaligned B (+3 elements)                   auto                   bit-exact
+PASS  misaligned B (+3 elements)                   naive                  bit-exact
+PASS  misaligned B (+3 elements)                   wmma                   bit-exact
+PASS  misaligned B (+3 elements)                   mma128x128             bit-exact
+PASS  misaligned B (+3 elements)                   mma128x256             bit-exact
+PASS  misaligned B (+3 elements)                   mma256x128             bit-exact
+PASS  misaligned B (+3 elements)                   mma64x64               bit-exact
+PASS  misaligned B (+3 elements)                   mma128x128w8           bit-exact
+PASS  misaligned B (+3 elements)                   mma128x128-noswizzle   bit-exact
+PASS  misaligned B (+3 elements)                   mma128x128-1stage      bit-exact
+PASS  odd lda                                      exercises the scalar load path
+PASS  odd lda                                      auto                   bit-exact
+PASS  odd lda                                      naive                  bit-exact
+PASS  odd lda                                      wmma                   bit-exact
+PASS  odd lda                                      mma128x128             bit-exact
+PASS  odd lda                                      mma128x256             bit-exact
+PASS  odd lda                                      mma256x128             bit-exact
+PASS  odd lda                                      mma64x64               bit-exact
+PASS  odd lda                                      mma128x128w8           bit-exact
+PASS  odd lda                                      mma128x128-noswizzle   bit-exact
+PASS  odd lda                                      mma128x128-1stage      bit-exact
+PASS  poisoned padding, scalar path 100x72x37      exercises the scalar load path
+PASS  poisoned padding, scalar path 100x72x37      auto                   bit-exact
+PASS  poisoned padding, scalar path 100x72x37      naive                  bit-exact
+PASS  poisoned padding, scalar path 100x72x37      wmma                   bit-exact
+PASS  poisoned padding, scalar path 100x72x37      mma128x128             bit-exact
+PASS  poisoned padding, scalar path 100x72x37      mma128x256             bit-exact
+PASS  poisoned padding, scalar path 100x72x37      mma256x128             bit-exact
+PASS  poisoned padding, scalar path 100x72x37      mma64x64               bit-exact
+PASS  poisoned padding, scalar path 100x72x37      mma128x128w8           bit-exact
+PASS  poisoned padding, scalar path 100x72x37      mma128x128-noswizzle   bit-exact
+PASS  poisoned padding, scalar path 100x72x37      mma128x128-1stage      bit-exact
+PASS  poisoned padding, vector path 100x72x64      exercises the vector load path
+PASS  poisoned padding, vector path 100x72x64      auto                   bit-exact
+PASS  poisoned padding, vector path 100x72x64      naive                  bit-exact
+PASS  poisoned padding, vector path 100x72x64      wmma                   bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x128             bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x256             bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma256x128             bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma64x64               bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x128w8           bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x128-noswizzle   bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x128-1stage      bit-exact
+PASS  k=0, beta 2                                  auto                   bit-exact
+PASS  k=0, beta 2                                  naive                  bit-exact
+PASS  k=0, beta 2                                  wmma                   bit-exact
+PASS  k=0, beta 2                                  mma128x128             bit-exact
+PASS  k=0, beta 2                                  mma128x256             bit-exact
+PASS  k=0, beta 2                                  mma256x128             bit-exact
+PASS  k=0, beta 2                                  mma64x64               bit-exact
+PASS  k=0, beta 2                                  mma128x128w8           bit-exact
+PASS  k=0, beta 2                                  mma128x128-noswizzle   bit-exact
+PASS  k=0, beta 2                                  mma128x128-1stage      bit-exact
+PASS  alpha 0, beta -1                             auto                   bit-exact
+PASS  alpha 0, beta -1                             naive                  bit-exact
+PASS  alpha 0, beta -1                             wmma                   bit-exact
+PASS  alpha 0, beta -1                             mma128x128             bit-exact
+PASS  alpha 0, beta -1                             mma128x256             bit-exact
+PASS  alpha 0, beta -1                             mma256x128             bit-exact
+PASS  alpha 0, beta -1                             mma64x64               bit-exact
+PASS  alpha 0, beta -1                             mma128x128w8           bit-exact
+PASS  alpha 0, beta -1                             mma128x128-noswizzle   bit-exact
+PASS  alpha 0, beta -1                             mma128x128-1stage      bit-exact
+PASS  alpha 0, beta 0                              auto                   bit-exact
+PASS  alpha 0, beta 0                              naive                  bit-exact
+PASS  alpha 0, beta 0                              wmma                   bit-exact
+PASS  alpha 0, beta 0                              mma128x128             bit-exact
+PASS  alpha 0, beta 0                              mma128x256             bit-exact
+PASS  alpha 0, beta 0                              mma256x128             bit-exact
+PASS  alpha 0, beta 0                              mma64x64               bit-exact
+PASS  alpha 0, beta 0                              mma128x128w8           bit-exact
+PASS  alpha 0, beta 0                              mma128x128-noswizzle   bit-exact
+PASS  alpha 0, beta 0                              mma128x128-1stage      bit-exact
+PASS  random 512                                   exercises the vector load path
+PASS  random 512                                   auto                   rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random 512                                   naive                  rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random 512                                   wmma                   rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random 512                                   mma128x128             rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random 512                                   mma128x256             rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random 512                                   mma256x128             rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random 512                                   mma64x64               rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random 512                                   mma128x128w8           rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random 512                                   mma128x128-noswizzle   rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random 512                                   mma128x128-1stage      rms rel err 2.07e-04, max err/bound 0.453, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   exercises the vector load path
+PASS  random alpha 1.5 beta 0.75                   auto                   rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   naive                  rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   wmma                   rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   mma128x128             rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   mma128x256             rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   mma256x128             rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   mma64x64               rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   mma128x128w8           rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   mma128x128-noswizzle   rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random alpha 1.5 beta 0.75                   mma128x128-1stage      rms rel err 2.08e-04, max err/bound 0.506, 0 over bound, 0 stray
+PASS  random small 96x80x40                        exercises the vector load path
+PASS  random small 96x80x40                        auto                   rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+PASS  random small 96x80x40                        naive                  rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+PASS  random small 96x80x40                        wmma                   rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+PASS  random small 96x80x40                        mma128x128             rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+PASS  random small 96x80x40                        mma128x256             rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+PASS  random small 96x80x40                        mma256x128             rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+PASS  random small 96x80x40                        mma64x64               rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+PASS  random small 96x80x40                        mma128x128w8           rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+PASS  random small 96x80x40                        mma128x128-noswizzle   rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+PASS  random small 96x80x40                        mma128x128-1stage      rms rel err 2.06e-04, max err/bound 0.924, 0 over bound, 0 stray
+
+324 checks, 0 failed
+========= ERROR SUMMARY: 0 errors

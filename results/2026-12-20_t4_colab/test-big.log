@@ -1,0 +1,10 @@
+device: Tesla T4 (sm_75, 40 SMs), runtime 13000, driver 13000
+big: A is 524352 x 4096 = 2147745792 elements (4.30 GB)
+PASS  big 524352x64x4096 auto                   first and last 256 rows: 0 mismatches
+PASS  big 524352x64x4096 mma128x128             first and last 256 rows: 0 mismatches
+PASS  big 524352x64x4096 mma64x64               first and last 256 rows: 0 mismatches
+PASS  big 524352x64x4096 mma256x128             first and last 256 rows: 0 mismatches
+PASS  big 524352x64x4096 wmma                   first and last 256 rows: 0 mismatches
+PASS  big 524352x64x4096 naive                  first and last 256 rows: 0 mismatches
+
+6 checks, 0 failed

@@ -1,0 +1,28 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- The CUDA compiler identification is NVIDIA 13.0.88 with host compiler GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include;/usr/local/cuda/targets/x86_64-linux/include/cccl (found version "13.0.88")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (2.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp.7Jqg6m1j8t/reads-c-when-beta-zero/build
+[ 28%] Building CUDA object CMakeFiles/tck.dir/src/hgemm_simple.cu.o
+[ 28%] Building CUDA object CMakeFiles/tck.dir/src/api.cu.o
+[ 42%] Building CUDA object CMakeFiles/tck.dir/src/hgemm_wmma.cu.o
+[ 57%] Building CUDA object CMakeFiles/tck.dir/src/hgemm_mma.cu.o
+[ 71%] Linking CUDA static library libtck.a
+[ 71%] Built target tck
+[ 85%] Building CUDA object CMakeFiles/tck_test.dir/tests/test_hgemm.cu.o
+[100%] Linking CUDA executable tck_test
+[100%] Built target tck_test

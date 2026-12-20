@@ -77,7 +77,27 @@ def ablation_table(rows):
         print(f"| {name} | " + " | ".join(cells) + " |")
 
 
-UNIT = {"nsecond": 1e-6, "usecond": 1e-3, "msecond": 1.0, "second": 1e3}  # to milliseconds
+# Nsight Compute writes units either short ("ns", "hz") or long ("nsecond", "cycle/second"), by version.
+UNIT = {
+    "ns": 1e-6,
+    "nsecond": 1e-6,
+    "us": 1e-3,
+    "usecond": 1e-3,
+    "ms": 1.0,
+    "msecond": 1.0,
+    "s": 1e3,
+    "second": 1e3,
+}  # to ms
+CLOCK_UNIT = {
+    "hz": 1e-6,
+    "khz": 1e-3,
+    "mhz": 1.0,
+    "ghz": 1e3,
+    "cycle/second": 1e-6,
+    "cycle/usecond": 1.0,
+    "cycle/nsecond": 1e3,
+}  # to MHz
+BYTE_UNIT = {"byte": 1e-6, "kbyte": 1e-3, "mbyte": 1.0, "gbyte": 1e3}  # to MB
 
 
 def ncu_number(text):
@@ -109,7 +129,7 @@ def read_ncu(path):
 
 
 def ms(row):
-    return ncu_number(row["gpu__time_duration.sum"]) * UNIT[row["_units"]["gpu__time_duration.sum"]]
+    return ncu_number(row["gpu__time_duration.sum"]) * UNIT[row["_units"]["gpu__time_duration.sum"].lower()]
 
 
 def per_call_ms(kernels, reps):
@@ -117,7 +137,7 @@ def per_call_ms(kernels, reps):
     if not kernels or len(kernels) % reps:
         return None
     per = len(kernels) // reps
-    return statistics.median(sum(ms(r) for r in kernels[i * per:(i + 1) * per]) for i in range(reps))
+    return statistics.median(sum(ms(r) for r in kernels[i * per : (i + 1) * per]) for i in range(reps))
 
 
 def clock_mhz(groups):
@@ -126,7 +146,7 @@ def clock_mhz(groups):
     if not clocks:
         return None
     unit = groups[0][1][0]["_units"]["sm__cycles_elapsed.avg.per_second"]
-    scale = {"cycle/second": 1e-6, "cycle/usecond": 1.0, "cycle/nsecond": 1e3}.get(unit, None)
+    scale = CLOCK_UNIT.get(unit.lower())
     return statistics.median(clocks) * scale if scale else None
 
 
@@ -134,21 +154,26 @@ def fixed_clock_table(run, order):
     files = sorted((run / "fixedclock").glob("*.csv"))
     if not files:
         return
+
     def key(f):
         suite, rest = f.stem.split("-", 1)
         tag, dims = rest.rsplit("-", 1)
         m, n, k = (int(x) for x in dims.split("x"))
         return order.get((suite, tag, m, n, k), (9, m, n, k))
+
     clocks = []
-    print("| Shape (m x n x k) | cuBLAS ms | cuBLAS TFLOPS | auto vs cuBLAS | best tck kernel | best vs cuBLAS | cuBLAS kernels per call |")
-    print("|---|---:|---:|---:|---|---:|---|")
+    print(
+        "| Shape (m x n x k) | cuBLAS ms | cuBLAS TFLOPS | auto vs cuBLAS | auto SM clock MHz | best tck kernel "
+        "| best vs cuBLAS | cuBLAS kernels per call |"
+    )
+    print("|---|---:|---:|---:|---:|---|---:|---|")
     for f in sorted(files, key=key):
         suite, rest = f.stem.split("-", 1)
         tag, dims = rest.rsplit("-", 1)
         m, n, k = (int(x) for x in dims.split("x"))
         groups = read_ncu(f)
         if not groups:
-            print(f"| {tag} {m} x {n} x {k} | no profiler data | | | | | |")
+            print(f"| {tag} {m} x {n} x {k} | no profiler data | | | | | | |")
             continue
         clocks.append(clock_mhz(groups))
         t = {name: per_call_ms(ks, 3) for name, ks in groups}
@@ -162,11 +187,18 @@ def fixed_clock_table(run, order):
         cub_kernels = dict(groups).get("cublas", [])
         names = sorted({r["Kernel Name"].split("(")[0].replace("void ", "") for r in cub_kernels})
         label = f"{m} x {n} x {k}" if suite == "square" else f"{tag} {m} x {n} x {k}"
-        print(f"| {label} | {fmt(cub, '.3f')} | {fmt(tf)} | {pct(t.get('auto'))} | {best_name} | {pct(best)} "
-              f"| {len(cub_kernels) // 3}: {', '.join(f'`{x}`' for x in names)} |")
+        auto_clock = clock_mhz([g for g in groups if g[0] == "auto"])
+        print(
+            f"| {label} | {fmt(cub, '.3f')} | {fmt(tf)} | {pct(t.get('auto'))} | {fmt(auto_clock, '.0f')} "
+            f"| {best_name} | {pct(best)} "
+            f"| {len(cub_kernels) // 3}: {', '.join(f'`{x}`' for x in names)} |"
+        )
     clocks = [c for c in clocks if c]
     if clocks:
-        print(f"\nSM clock during these kernels (median over all of them): {statistics.median(clocks):.0f} MHz")
+        print(
+            f"\nSM clock during these kernels (median over all of them): {statistics.median(clocks):.0f} MHz. "
+            "An auto clock below the locked base value means the 70 W power cap lowered it during that kernel."
+        )
 
 
 def profile_table(run):
@@ -174,30 +206,38 @@ def profile_table(run):
     if not path.exists():
         return
     groups = read_ncu(path)
+
     def ratio(r, num, den):
         a, b = ncu_number(r.get(num, "")), ncu_number(r.get(den, ""))
         return f"{a / b:.2f}" if a is not None and b else "—"
-    print("| Implementation | ms | TFLOPS | tensor pipe busy | ldmatrix wavefronts / instr | shared store wavefronts / instr "
-          "| shared load wavefronts / instr | registers / thread | blocks / SM (register limit) | warps active | DRAM read MB | L2 hit |")
+
+    print(
+        "| Implementation | ms | TFLOPS | tensor pipe busy | ldmatrix wavefronts / instr | shared store wavefronts / instr "
+        "| shared load wavefronts / instr | registers / thread | blocks / SM (register limit) | warps active | DRAM read MB | L2 hit |"
+    )
     print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for name, kernels in groups:
         for r in kernels:
             t = ms(r)
             dram = ncu_number(r.get("dram__bytes_read.sum", ""))
             dram_unit = r["_units"].get("dram__bytes_read.sum", "byte")
-            dram_mb = dram * {"byte": 1e-6, "Kbyte": 1e-3, "Mbyte": 1.0, "Gbyte": 1e3}.get(dram_unit, float("nan")) if dram is not None else None
+            dram_mb = dram * BYTE_UNIT.get(dram_unit.lower(), float("nan")) if dram is not None else None
             label = name if len(kernels) == 1 else f"{name}: `{r['Kernel Name'].split('(')[0].replace('void ', '')}`"
-            print(f"| {label} | {t:.3f} | {2 * 4096**3 / (t * 1e-3) / 1e12:.1f} "
-                  f"| {fmt(ncu_number(r.get('sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed', '')), '.0f')}% "
-                  f"| {ratio(r, 'smsp__sass_l1tex_data_pipe_lsu_wavefronts_mem_shared_op_ldsm.sum', 'smsp__sass_inst_executed_op_ldsm.sum')} "
-                  f"| {ratio(r, 'smsp__sass_l1tex_data_pipe_lsu_wavefronts_mem_shared_op_st.sum', 'smsp__sass_inst_executed_op_shared_st.sum')} "
-                  f"| {ratio(r, 'smsp__sass_l1tex_data_pipe_lsu_wavefronts_mem_shared_op_ld.sum', 'smsp__sass_inst_executed_op_shared_ld.sum')} "
-                  f"| {r.get('launch__registers_per_thread', '—')} | {r.get('launch__occupancy_limit_registers', '—')} "
-                  f"| {fmt(ncu_number(r.get('sm__warps_active.avg.pct_of_peak_sustained_active', '')), '.0f')}% "
-                  f"| {fmt(dram_mb, '.0f')} | {fmt(ncu_number(r.get('lts__t_sector_hit_rate.pct', '')), '.0f')}% |")
-    print(f"\nSM clock: {fmt(clock_mhz(groups), '.0f')} MHz (Nsight Compute's base-clock control). "
-          "Wavefronts per instruction: 4 is conflict-free for ldmatrix.x4 and for a warp's 16-byte stores; "
-          "8 or more means 2-way conflicts or worse.")
+            print(
+                f"| {label} | {t:.3f} | {2 * 4096**3 / (t * 1e-3) / 1e12:.1f} "
+                f"| {fmt(ncu_number(r.get('sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed', '')), '.0f')}% "
+                f"| {ratio(r, 'smsp__sass_l1tex_data_pipe_lsu_wavefronts_mem_shared_op_ldsm.sum', 'smsp__sass_inst_executed_op_ldsm.sum')} "
+                f"| {ratio(r, 'smsp__sass_l1tex_data_pipe_lsu_wavefronts_mem_shared_op_st.sum', 'smsp__sass_inst_executed_op_shared_st.sum')} "
+                f"| {ratio(r, 'smsp__sass_l1tex_data_pipe_lsu_wavefronts_mem_shared_op_ld.sum', 'smsp__sass_inst_executed_op_shared_ld.sum')} "
+                f"| {r.get('launch__registers_per_thread', '—')} | {r.get('launch__occupancy_limit_registers', '—')} "
+                f"| {fmt(ncu_number(r.get('sm__warps_active.avg.pct_of_peak_sustained_active', '')), '.0f')}% "
+                f"| {fmt(dram_mb, '.0f')} | {fmt(ncu_number(r.get('lts__t_sector_hit_rate.pct', '')), '.0f')}% |"
+            )
+    print(
+        f"\nSM clock: {fmt(clock_mhz(groups), '.0f')} MHz (Nsight Compute's base-clock control). "
+        "Wavefronts per instruction: 4 is conflict-free for ldmatrix.x4 and for a warp's 16-byte stores; "
+        "8 or more means 2-way conflicts or worse."
+    )
 
 
 def main():

@@ -1,0 +1,14 @@
+device: Tesla T4 (sm_75, 40 SMs), runtime 13000, driver 13000
+PASS  misaligned C (+1 element)                    exercises the vector load path
+PASS  misaligned C (+1 element)                    auto                   bit-exact
+PASS  misaligned C (+1 element)                    naive                  bit-exact
+PASS  misaligned C (+1 element)                    wmma                   bit-exact
+PASS  misaligned C (+1 element)                    mma128x128             bit-exact
+PASS  misaligned C (+1 element)                    mma128x256             bit-exact
+PASS  misaligned C (+1 element)                    mma256x128             bit-exact
+PASS  misaligned C (+1 element)                    mma64x64               bit-exact
+PASS  misaligned C (+1 element)                    mma128x128w8           bit-exact
+PASS  misaligned C (+1 element)                    mma128x128-noswizzle   bit-exact
+PASS  misaligned C (+1 element)                    mma128x128-1stage      bit-exact
+FAIL  misaligned A (+1 element)                    exercises the scalar load path
+FAIL  misaligned A (+1 element)                    auto                   status 'success', cuda 'misaligned address'
