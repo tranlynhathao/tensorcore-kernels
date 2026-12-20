@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cuda:
+    # GitHub runners have no NVIDIA GPU: this job compiles everything for sm_75 with warnings as
+    # errors and checks the scripts. The kernels themselves are tested on a T4 (scripts/t4_suite.sh).
+    runs-on: ubuntu-24.04
+    container: nvidia/cuda:13.0.2-devel-ubuntu24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash  # -eo pipefail, so a failed build is not hidden by tee
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build tools
+        run: apt-get update && apt-get install -y --no-install-recommends cmake ninja-build python3
+      - name: Configure
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTCK_WERROR=ON -DTCK_PTXAS_VERBOSE=ON
+      - name: Build library, tests and benchmark
+        run: cmake --build build 2>&1 | tee build.log
+      - name: No register spills
+        run: |
+          if grep -E "[1-9][0-9]* bytes spill (stores|loads)" build.log; then
+            echo "a kernel spills registers"; exit 1
+          fi
+      - name: Check scripts
+        run: |
+          python3 -m py_compile scripts/*.py demo/*.py python/setup.py python/tck/*.py python/tests/*.py
+          for f in scripts/*.sh; do bash -n "$f"; done
