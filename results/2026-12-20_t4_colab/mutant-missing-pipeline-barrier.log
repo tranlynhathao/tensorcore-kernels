@@ -1,0 +1,277 @@
+========= COMPUTE-SANITIZER
+device: Tesla T4 (sm_75, 40 SMs), runtime 13000, driver 13000, quick
+PASS  square 256                                   exercises the vector load path
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)64, (int)32, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)64, (int)64, (int)32, (int)32, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 1)]>(__half *, T1, int) const+0x1a10 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1620 in hgemm_mma.cu:28 [106752 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1660 in hgemm_mma.cu:28 [106240 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1770 in hgemm_mma.cu:28 [104864 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x17e0 in hgemm_mma.cu:28 [105088 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)64, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)64, (int)64, (int)32, (int)32, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x1a40 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x17a0 in hgemm_mma.cu:36 [210064 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x17d0 in hgemm_mma.cu:36 [210912 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)64, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)64, (int)64, (int)32, (int)32, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x19f0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1620 in hgemm_mma.cu:28 [102880 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1660 in hgemm_mma.cu:28 [104320 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1770 in hgemm_mma.cu:28 [106496 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x17e0 in hgemm_mma.cu:28 [106496 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)64, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)64, (int)64, (int)32, (int)32, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x1a30 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x1680 in hgemm_mma.cu:36 [209536 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x1710 in hgemm_mma.cu:36 [209936 hazards]
+========= 
+FAIL  square 256                                   auto                   38389 mismatches (first at row 0 col 0), 0 stray writes
+PASS  square 256                                   naive                  bit-exact
+PASS  square 256                                   wmma                   bit-exact
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x32a0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2b30 in hgemm_mma.cu:36 [25952 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2b90 in hgemm_mma.cu:36 [26624 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2bc0 in hgemm_mma.cu:36 [26624 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2ca0 in hgemm_mma.cu:36 [26592 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x3240 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2810 in hgemm_mma.cu:28 [25952 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2820 in hgemm_mma.cu:28 [26528 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2cc0 in hgemm_mma.cu:28 [26624 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2ce0 in hgemm_mma.cu:28 [26624 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x3210 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2790 in hgemm_mma.cu:28 [25952 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x27e0 in hgemm_mma.cu:28 [26496 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2c00 in hgemm_mma.cu:28 [26624 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2d20 in hgemm_mma.cu:28 [26624 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x32b0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2b30 in hgemm_mma.cu:36 [26560 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2b90 in hgemm_mma.cu:36 [26048 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2bc0 in hgemm_mma.cu:36 [26400 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2ca0 in hgemm_mma.cu:36 [26624 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x3280 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2730 in hgemm_mma.cu:36 [25664 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2830 in hgemm_mma.cu:36 [26336 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2840 in hgemm_mma.cu:36 [26432 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2860 in hgemm_mma.cu:36 [26624 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x3290 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2730 in hgemm_mma.cu:36 [26240 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2830 in hgemm_mma.cu:36 [26368 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2840 in hgemm_mma.cu:36 [25920 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2860 in hgemm_mma.cu:36 [26240 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x3250 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2790 in hgemm_mma.cu:28 [25600 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x27e0 in hgemm_mma.cu:28 [26112 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2c00 in hgemm_mma.cu:28 [26272 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2d20 in hgemm_mma.cu:28 [26304 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x3260 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2810 in hgemm_mma.cu:28 [25600 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2820 in hgemm_mma.cu:28 [26112 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2cc0 in hgemm_mma.cu:28 [26272 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2ce0 in hgemm_mma.cu:28 [26176 hazards]
+========= 
+FAIL  square 256                                   mma128x128             44017 mismatches (first at row 0 col 0), 0 stray writes
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)256, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)256, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2c40 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x22a0 in hgemm_mma.cu:28 [13280 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x22b0 in hgemm_mma.cu:28 [13280 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x22c0 in hgemm_mma.cu:28 [13216 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x22e0 in hgemm_mma.cu:28 [13280 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x24e0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2590 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2610 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x26a0 in hgemm_mma.cu:28 [13312 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)256, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)256, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2c90 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x22a0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x22b0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x22c0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x22e0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x24e0 in hgemm_mma.cu:28 [13248 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2590 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2610 in hgemm_mma.cu:28 [13280 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x26a0 in hgemm_mma.cu:28 [13152 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)256, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)256, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2cd0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x22f0 in hgemm_mma.cu:36 [26048 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2430 in hgemm_mma.cu:36 [26208 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2460 in hgemm_mma.cu:36 [26272 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2570 in hgemm_mma.cu:36 [26192 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)256, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)256, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2ce0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x22f0 in hgemm_mma.cu:36 [26048 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2430 in hgemm_mma.cu:36 [26048 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2460 in hgemm_mma.cu:36 [26048 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2570 in hgemm_mma.cu:36 [26304 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)256, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)256, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2cb0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2170 in hgemm_mma.cu:36 [25392 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x21f0 in hgemm_mma.cu:36 [25408 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2250 in hgemm_mma.cu:36 [25568 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2290 in hgemm_mma.cu:36 [26016 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)256, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)256, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2cc0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2170 in hgemm_mma.cu:36 [25600 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x21f0 in hgemm_mma.cu:36 [25488 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2250 in hgemm_mma.cu:36 [25536 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2290 in hgemm_mma.cu:36 [25456 hazards]
+========= 
+FAIL  square 256                                   mma128x256             60138 mismatches (first at row 0 col 0), 0 stray writes
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)256, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2d70 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2230 in hgemm_mma.cu:36 [27552 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x22b0 in hgemm_mma.cu:36 [27200 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2310 in hgemm_mma.cu:36 [27072 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2350 in hgemm_mma.cu:36 [27008 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)256, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2d80 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x23b0 in hgemm_mma.cu:36 [26560 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x24f0 in hgemm_mma.cu:36 [26432 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2520 in hgemm_mma.cu:36 [26624 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2630 in hgemm_mma.cu:36 [26560 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)256, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2d30 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2360 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2370 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2380 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x23a0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x25a0 in hgemm_mma.cu:28 [13088 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2650 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x26d0 in hgemm_mma.cu:28 [13056 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2760 in hgemm_mma.cu:28 [13312 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)256, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2d50 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2360 in hgemm_mma.cu:28 [13216 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2370 in hgemm_mma.cu:28 [13056 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2380 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x23a0 in hgemm_mma.cu:28 [13056 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x25a0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2650 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x26d0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2760 in hgemm_mma.cu:28 [13312 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)256, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2d00 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2360 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2370 in hgemm_mma.cu:28 [12672 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2380 in hgemm_mma.cu:28 [13024 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x23a0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x25a0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2650 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x26d0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2760 in hgemm_mma.cu:28 [13312 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)256, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2d60 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2360 in hgemm_mma.cu:28 [12800 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2370 in hgemm_mma.cu:28 [13056 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2380 in hgemm_mma.cu:28 [12800 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x23a0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x25a0 in hgemm_mma.cu:28 [13056 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2650 in hgemm_mma.cu:28 [12896 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x26d0 in hgemm_mma.cu:28 [13312 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2760 in hgemm_mma.cu:28 [13088 hazards]
+========= 
+FAIL  square 256                                   mma256x128             60571 mismatches (first at row 0 col 0), 0 stray writes
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)64, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)64, (int)64, (int)32, (int)32, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x1a40 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x17a0 in hgemm_mma.cu:36 [211472 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x17d0 in hgemm_mma.cu:36 [210976 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)64, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)64, (int)64, (int)32, (int)32, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x19f0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1620 in hgemm_mma.cu:28 [104544 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1660 in hgemm_mma.cu:28 [105120 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1770 in hgemm_mma.cu:28 [106496 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x17e0 in hgemm_mma.cu:28 [105984 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)64, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)64, (int)64, (int)32, (int)32, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x1a30 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x1680 in hgemm_mma.cu:36 [210288 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x1710 in hgemm_mma.cu:36 [210816 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)64, (int)32, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)64, (int)64, (int)32, (int)32, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 1)]>(__half *, T1, int) const+0x1a10 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1620 in hgemm_mma.cu:28 [104704 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1660 in hgemm_mma.cu:28 [103936 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1770 in hgemm_mma.cu:28 [103872 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x17e0 in hgemm_mma.cu:28 [104992 hazards]
+========= 
+FAIL  square 256                                   mma64x64               41162 mismatches (first at row 0 col 32), 0 stray writes
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x1e90 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x16e0 in hgemm_mma.cu:28 [27648 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1830 in hgemm_mma.cu:28 [27296 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x18e0 in hgemm_mma.cu:28 [27136 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1900 in hgemm_mma.cu:28 [26880 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1960 in hgemm_mma.cu:28 [26976 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x19a0 in hgemm_mma.cu:28 [26624 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1a90 in hgemm_mma.cu:28 [26624 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1ab0 in hgemm_mma.cu:28 [26624 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x1ea0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x16e0 in hgemm_mma.cu:28 [27136 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1830 in hgemm_mma.cu:28 [26880 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x18e0 in hgemm_mma.cu:28 [26848 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1900 in hgemm_mma.cu:28 [26880 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1960 in hgemm_mma.cu:28 [26368 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x19a0 in hgemm_mma.cu:28 [26528 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1a90 in hgemm_mma.cu:28 [26432 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x1ab0 in hgemm_mma.cu:28 [26016 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x1ec0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x1750 in hgemm_mma.cu:36 [102944 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x17a0 in hgemm_mma.cu:36 [103264 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)256, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)32, (int)2, (bool)1>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x1ed0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x1a10 in hgemm_mma.cu:36 [102912 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x1a70 in hgemm_mma.cu:36 [103264 hazards]
+========= 
+FAIL  square 256                                   mma128x128w8           61744 mismatches (first at row 0 col 0), 0 stray writes
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)0>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2db0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x23f0 in hgemm_mma.cu:28 [26208 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2450 in hgemm_mma.cu:28 [26240 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x27a0 in hgemm_mma.cu:28 [26624 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2810 in hgemm_mma.cu:28 [26624 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)0>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2de0 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2460 in hgemm_mma.cu:28 [26240 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2480 in hgemm_mma.cu:28 [26208 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2650 in hgemm_mma.cu:28 [26624 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2830 in hgemm_mma.cu:28 [26624 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)0>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2e30 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2460 in hgemm_mma.cu:28 [26368 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2480 in hgemm_mma.cu:28 [26112 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2650 in hgemm_mma.cu:28 [26208 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2830 in hgemm_mma.cu:28 [26112 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)0>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2e70 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x24a0 in hgemm_mma.cu:36 [25824 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x24c0 in hgemm_mma.cu:36 [26368 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x24e0 in hgemm_mma.cu:36 [26432 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x26e0 in hgemm_mma.cu:36 [26016 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)0>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2e80 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x24a0 in hgemm_mma.cu:36 [26176 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x24c0 in hgemm_mma.cu:36 [25568 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x24e0 in hgemm_mma.cu:36 [26336 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x26e0 in hgemm_mma.cu:36 [26496 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)0>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2e10 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x23f0 in hgemm_mma.cu:28 [26112 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2450 in hgemm_mma.cu:28 [26112 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x27a0 in hgemm_mma.cu:28 [26144 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4(unsigned int (&)[4], const __half *)+0x2810 in hgemm_mma.cu:28 [26080 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)0>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2e50 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2410 in hgemm_mma.cu:36 [25728 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2420 in hgemm_mma.cu:36 [25472 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2430 in hgemm_mma.cu:36 [25984 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2440 in hgemm_mma.cu:36 [26176 hazards]
+========= 
+========= Error: Race reported between Write access at void tck::detail::TileLoader<(int)32, (int)128, (int)128, (bool)1>::store<void tck::detail::<unnamed>::hgemm_mma_kernel<tck::detail::<unnamed>::MmaConfig<(int)128, (int)128, (int)32, (int)64, (int)64, (int)2, (bool)0>, (bool)1>(tck::detail::GemmParams)::[lambda(int) (instance 4)]::operator ()(int) const::[lambda(int, int) (instance 2)]>(__half *, T1, int) const+0x2e60 in common.cuh:114
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2410 in hgemm_mma.cu:36 [25920 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2420 in hgemm_mma.cu:36 [25984 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2430 in hgemm_mma.cu:36 [25568 hazards]
+=========     and Read access at tck::detail::<unnamed>::ldmatrix_x4_trans(unsigned int (&)[4], const __half *)+0x2440 in hgemm_mma.cu:36 [25888 hazards]
+========= 
+FAIL  square 256                                   mma128x128-noswizzle   47419 mismatches (first at row 0 col 0), 0 stray writes
+PASS  square 256                                   mma128x128-1stage      bit-exact
+
+11 checks, 7 failed
+========= Target application returned an error
+========= RACECHECK SUMMARY: 40 hazards displayed (40 errors, 0 warnings)

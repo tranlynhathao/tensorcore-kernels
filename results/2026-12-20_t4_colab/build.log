@@ -1,0 +1,187 @@
+[ 22%] Building CUDA object CMakeFiles/tck.dir/src/api.cu.o
+[ 22%] Building CUDA object CMakeFiles/tck.dir/src/hgemm_simple.cu.o
+ptxas info    : 0 bytes gmem
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN3tck6detail48_GLOBAL__N__0ddf22e3_15_hgemm_simple_cu_32e0decf12naive_kernelENS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail48_GLOBAL__N__0ddf22e3_15_hgemm_simple_cu_32e0decf12naive_kernelENS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 52 registers, used 0 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 40.632 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail48_GLOBAL__N__0ddf22e3_15_hgemm_simple_cu_32e0decf12scale_kernelENS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail48_GLOBAL__N__0ddf22e3_15_hgemm_simple_cu_32e0decf12scale_kernelENS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 0 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 39.201 ms
+[ 33%] Building CUDA object CMakeFiles/tck.dir/src/hgemm_wmma.cu.o
+[ 44%] Building CUDA object CMakeFiles/tck.dir/src/hgemm_mma.cu.o
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN3tck6detail46_GLOBAL__N__ceb3951e_13_hgemm_wmma_cu_a092a86617hgemm_wmma_kernelILb0EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail46_GLOBAL__N__ceb3951e_13_hgemm_wmma_cu_a092a86617hgemm_wmma_kernelILb0EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 140 registers, used 1 barriers, 27136 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compile time = 324.810 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail46_GLOBAL__N__ceb3951e_13_hgemm_wmma_cu_a092a86617hgemm_wmma_kernelILb1EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail46_GLOBAL__N__ceb3951e_13_hgemm_wmma_cu_a092a86617hgemm_wmma_kernelILb1EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 130 registers, used 1 barriers, 27136 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compile time = 327.401 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi1ELb1EEELb0EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi1ELb1EEELb0EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 253 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 352.223 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi1ELb1EEELb1EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi1ELb1EEELb1EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 298.201 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi2ELb0EEELb0EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi2ELb0EEELb0EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 418.625 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi2ELb0EEELb1EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi2ELb0EEELb1EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 252 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 324.600 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi32ELi2ELb1EEELb0EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi32ELi2ELb1EEELb0EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 176 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 165.374 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi32ELi2ELb1EEELb1EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi32ELi2ELb1EEELb1EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 158 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 135.717 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi64ELi64ELi32ELi32ELi32ELi2ELb1EEELb0EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi64ELi64ELi32ELi32ELi32ELi2ELb1EEELb0EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 134 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 142.741 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi64ELi64ELi32ELi32ELi32ELi2ELb1EEELb1EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi64ELi64ELi32ELi32ELi32ELi2ELb1EEELb1EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 120.202 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi256ELi128ELi32ELi64ELi64ELi2ELb1EEELb0EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi256ELi128ELi32ELi64ELi64ELi2ELb1EEELb0EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 649.285 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi256ELi128ELi32ELi64ELi64ELi2ELb1EEELb1EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi256ELi128ELi32ELi64ELi64ELi2ELb1EEELb1EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 246 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 513.046 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi256ELi32ELi64ELi64ELi2ELb1EEELb0EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi256ELi32ELi64ELi64ELi2ELb1EEELb0EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 247 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 575.073 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi256ELi32ELi64ELi64ELi2ELb1EEELb1EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi256ELi32ELi64ELi64ELi2ELb1EEELb1EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 242 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 497.057 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi2ELb1EEELb0EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi2ELb1EEELb0EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 662.497 ms
+ptxas info    : Compiling entry function '_ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi2ELb1EEELb1EEEvNS0_10GemmParamsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3tck6detail45_GLOBAL__N__ff452185_12_hgemm_mma_cu_7ded262d16hgemm_mma_kernelINS1_9MmaConfigILi128ELi128ELi32ELi64ELi64ELi2ELb1EEELb1EEEvNS0_10GemmParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 252 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 530.141 ms
+[ 55%] Linking CUDA static library libtck.a
+[ 55%] Built target tck
+[ 66%] Building CUDA object CMakeFiles/tck_bench.dir/bench/bench_hgemm.cu.o
+[ 77%] Building CUDA object CMakeFiles/tck_test.dir/tests/test_hgemm.cu.o
+ptxas info    : 272 bytes gmem, 16 bytes cmem[4]
+ptxas info    : Compiling entry function '_ZN46_GLOBAL__N__66b9f75d_13_test_hgemm_cu_408284e118stray_write_kernelEPK6__halflllllPy' for 'sm_75'
+ptxas info    : Function properties for _ZN46_GLOBAL__N__66b9f75d_13_test_hgemm_cu_408284e118stray_write_kernelEPK6__halflllllPy
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 22.727 ms
+ptxas info    : Compiling entry function '_ZN3ref22compare_numeric_kernelEPK6__halfllllPKdS4_PNS_12NumericStatsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref22compare_numeric_kernelEPK6__halfllllPKdS4_PNS_12NumericStatsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 45 registers, used 0 barriers, 416 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 44.932 ms
+ptxas info    : Compiling entry function '_ZN3ref20compare_exact_kernelEPK6__halfllllS2_PNS_10ExactStatsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref20compare_exact_kernelEPK6__halfllllS2_PNS_10ExactStatsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 15.234 ms
+ptxas info    : Compiling entry function '_ZN3ref14ref_f64_kernelEPK6__halflS2_lS2_llllffPdS3_' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref14ref_f64_kernelEPK6__halflS2_lS2_llllffPdS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 50 registers, used 0 barriers, 448 bytes cmem[0]
+ptxas info    : Compile time = 36.283 ms
+ptxas info    : Compiling entry function '_ZN3ref16ref_exact_kernelEPK6__halflS2_lS2_lllllffPS0_' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref16ref_exact_kernelEPK6__halflS2_lS2_lllllffPS0_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 0 barriers, 448 bytes cmem[0]
+ptxas info    : Compile time = 18.823 ms
+ptxas info    : Compiling entry function '_ZN3ref15fill_raw_kernelEP6__halflt' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref15fill_raw_kernelEP6__halflt
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers, 370 bytes cmem[0]
+ptxas info    : Compile time = 13.450 ms
+ptxas info    : Compiling entry function '_ZN3ref11fill_kernelEP6__halflllmNS_4FillEff' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref11fill_kernelEP6__halflllmNS_4FillEff
+    40 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 40 bytes cumulative stack size, 404 bytes cmem[0], 128 bytes cmem[2]
+ptxas info    : Compile time = 68.270 ms
+ptxas info    : Function properties for __internal_trig_reduction_slowpathd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : 272 bytes gmem, 16 bytes cmem[4]
+ptxas info    : Compiling entry function '_ZN47_GLOBAL__N__d1e10833_14_bench_hgemm_cu_408284e111diff_kernelEPK6__halfS2_lPdPy' for 'sm_75'
+ptxas info    : Function properties for _ZN47_GLOBAL__N__d1e10833_14_bench_hgemm_cu_408284e111diff_kernelEPK6__halfS2_lPdPy
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 23 registers, used 0 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 26.666 ms
+ptxas info    : Compiling entry function '_ZN47_GLOBAL__N__d1e10833_14_bench_hgemm_cu_408284e116tck_bench_markerEv' for 'sm_75'
+ptxas info    : Function properties for _ZN47_GLOBAL__N__d1e10833_14_bench_hgemm_cu_408284e116tck_bench_markerEv
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 4 registers, used 0 barriers, 352 bytes cmem[0]
+ptxas info    : Compile time = 0.560 ms
+ptxas info    : Compiling entry function '_ZN3ref22compare_numeric_kernelEPK6__halfllllPKdS4_PNS_12NumericStatsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref22compare_numeric_kernelEPK6__halfllllPKdS4_PNS_12NumericStatsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 45 registers, used 0 barriers, 416 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 83.971 ms
+ptxas info    : Compiling entry function '_ZN3ref20compare_exact_kernelEPK6__halfllllS2_PNS_10ExactStatsE' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref20compare_exact_kernelEPK6__halfllllS2_PNS_10ExactStatsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 408 bytes cmem[0]
+ptxas info    : Compile time = 30.452 ms
+ptxas info    : Compiling entry function '_ZN3ref14ref_f64_kernelEPK6__halflS2_lS2_llllffPdS3_' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref14ref_f64_kernelEPK6__halflS2_lS2_llllffPdS3_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 50 registers, used 0 barriers, 448 bytes cmem[0]
+ptxas info    : Compile time = 67.929 ms
+ptxas info    : Compiling entry function '_ZN3ref16ref_exact_kernelEPK6__halflS2_lS2_lllllffPS0_' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref16ref_exact_kernelEPK6__halflS2_lS2_lllllffPS0_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 0 barriers, 448 bytes cmem[0]
+ptxas info    : Compile time = 36.558 ms
+ptxas info    : Compiling entry function '_ZN3ref15fill_raw_kernelEP6__halflt' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref15fill_raw_kernelEP6__halflt
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers, 370 bytes cmem[0]
+ptxas info    : Compile time = 24.440 ms
+ptxas info    : Compiling entry function '_ZN3ref11fill_kernelEP6__halflllmNS_4FillEff' for 'sm_75'
+ptxas info    : Function properties for _ZN3ref11fill_kernelEP6__halflllmNS_4FillEff
+    40 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 40 bytes cumulative stack size, 404 bytes cmem[0], 128 bytes cmem[2]
+ptxas info    : Compile time = 120.481 ms
+ptxas info    : Function properties for __internal_trig_reduction_slowpathd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+[ 88%] Linking CUDA executable tck_test
+[ 88%] Built target tck_test
+[100%] Linking CUDA executable tck_bench
+[100%] Built target tck_bench

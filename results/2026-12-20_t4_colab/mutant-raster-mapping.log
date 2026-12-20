@@ -1,0 +1,14 @@
+device: Tesla T4 (sm_75, 40 SMs), runtime 13000, driver 13000
+PASS  square 1024, wide range (FP16 rounding on store) exercises the vector load path
+FAIL  square 1024, wide range (FP16 rounding on store) auto                   917504 mismatches (first at row 0 col 128), 0 stray writes
+PASS  square 1024, wide range (FP16 rounding on store) naive                  bit-exact
+FAIL  square 1024, wide range (FP16 rounding on store) wmma                   917504 mismatches (first at row 0 col 128), 0 stray writes
+FAIL  square 1024, wide range (FP16 rounding on store) mma128x128             917504 mismatches (first at row 0 col 128), 0 stray writes
+FAIL  square 1024, wide range (FP16 rounding on store) mma128x256             917504 mismatches (first at row 0 col 256), 0 stray writes
+FAIL  square 1024, wide range (FP16 rounding on store) mma256x128             786432 mismatches (first at row 0 col 128), 0 stray writes
+FAIL  square 1024, wide range (FP16 rounding on store) mma64x64               917504 mismatches (first at row 0 col 64), 0 stray writes
+FAIL  square 1024, wide range (FP16 rounding on store) mma128x128w8           917504 mismatches (first at row 0 col 128), 0 stray writes
+FAIL  square 1024, wide range (FP16 rounding on store) mma128x128-noswizzle   917504 mismatches (first at row 0 col 128), 0 stray writes
+FAIL  square 1024, wide range (FP16 rounding on store) mma128x128-1stage      917504 mismatches (first at row 0 col 128), 0 stray writes
+
+11 checks, 9 failed

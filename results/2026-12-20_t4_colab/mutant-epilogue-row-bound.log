@@ -1,0 +1,36 @@
+device: Tesla T4 (sm_75, 40 SMs), runtime 13000, driver 13000
+PASS  ragged edges 129x136x72                      exercises the vector load path
+FAIL  ragged edges 129x136x72                      auto                   0 mismatches (first at row -1 col -1), 136 stray writes
+PASS  ragged edges 129x136x72                      naive                  bit-exact
+FAIL  ragged edges 129x136x72                      wmma                   0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  ragged edges 129x136x72                      mma128x128             0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  ragged edges 129x136x72                      mma128x256             0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  ragged edges 129x136x72                      mma256x128             0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  ragged edges 129x136x72                      mma64x64               0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  ragged edges 129x136x72                      mma128x128w8           0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  ragged edges 129x136x72                      mma128x128-noswizzle   0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  ragged edges 129x136x72                      mma128x128-1stage      0 mismatches (first at row -1 col -1), 136 stray writes
+PASS  alpha -1 beta 1, ragged                      exercises the vector load path
+FAIL  alpha -1 beta 1, ragged                      auto                   0 mismatches (first at row -1 col -1), 136 stray writes
+PASS  alpha -1 beta 1, ragged                      naive                  bit-exact
+FAIL  alpha -1 beta 1, ragged                      wmma                   0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  alpha -1 beta 1, ragged                      mma128x128             0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  alpha -1 beta 1, ragged                      mma128x256             0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  alpha -1 beta 1, ragged                      mma256x128             0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  alpha -1 beta 1, ragged                      mma64x64               0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  alpha -1 beta 1, ragged                      mma128x128w8           0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  alpha -1 beta 1, ragged                      mma128x128-noswizzle   0 mismatches (first at row -1 col -1), 136 stray writes
+FAIL  alpha -1 beta 1, ragged                      mma128x128-1stage      0 mismatches (first at row -1 col -1), 136 stray writes
+PASS  random ragged 333x777x1111                   exercises the scalar load path
+FAIL  random ragged 333x777x1111                   auto                   rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 777 stray
+PASS  random ragged 333x777x1111                   naive                  rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 0 stray
+FAIL  random ragged 333x777x1111                   wmma                   rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 777 stray
+FAIL  random ragged 333x777x1111                   mma128x128             rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 777 stray
+FAIL  random ragged 333x777x1111                   mma128x256             rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 777 stray
+FAIL  random ragged 333x777x1111                   mma256x128             rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 777 stray
+FAIL  random ragged 333x777x1111                   mma64x64               rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 777 stray
+FAIL  random ragged 333x777x1111                   mma128x128w8           rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 777 stray
+FAIL  random ragged 333x777x1111                   mma128x128-noswizzle   rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 777 stray
+FAIL  random ragged 333x777x1111                   mma128x128-1stage      rms rel err 2.07e-04, max err/bound 0.242, 0 over bound, 777 stray
+
+33 checks, 27 failed
