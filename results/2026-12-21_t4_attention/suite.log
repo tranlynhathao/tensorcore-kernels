@@ -1,0 +1,50 @@
+[03:04:31] phase build
+77 kernels, 4 with accepted spills, 0 failing
+[03:05:19] phase test
+411 checks, 0 failed
+[03:05:20] phase sanitize
+[03:05:22] memcheck: ========= ERROR SUMMARY: 0 errors
+[03:05:53] racecheck: ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+[03:05:54] synccheck: ========= ERROR SUMMARY: 0 errors
+[03:05:56] initcheck: ========= ERROR SUMMARY: 0 errors
+[03:05:56] phase attn-test
+2917 checks, 0 failed
+[03:06:01] phase attn-sanitize
+[03:06:16] memcheck: ========= ERROR SUMMARY: 0 errors
+[03:07:37] racecheck: ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+[03:07:38] synccheck: ========= ERROR SUMMARY: 0 errors
+[03:07:49] initcheck: ========= ERROR SUMMARY: 0 errors
+[03:07:49] phase python
+209 passed in 4.78s
+[03:09:15] phase fa1
+[03:09:15] phase attn-bench
+gqa32x8-b4-q4-k4k      sdpa-math          8.9688 ms    0.12 TFLOPS     7.5 GB/s  t/t(tck) 31.827
+gqa32x8-b4-q4-k4k      sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-b4-q4-k4k      flash-attn-1       1.3578 ms    0.79 TFLOPS    49.4 GB/s  t/t(tck) 4.820
+[03:09:49] phase attn-fixedclock
+fixed-clock runs: 66
+[03:19:29] phase attn-profile
+[03:20:17] phase mutation
+KILLED        b-fragment-order   (FAIL  square 256                                   auto                   32349 mismatches (first at row 0 col)
+KILLED        a-fragment-k-half   (FAIL  square 256                                   auto                   64736 mismatches (first at row 0 col)
+KILLED        missing-pipeline-barrier   (FAIL  square 256                                   auto                   31737 mismatches (first at row 0 col)
+KILLED        raster-mapping   (FAIL  square 1024, wide range (FP16 rounding on store) auto                   917504 mismatches (first at row )
+KILLED        row-predicate-dropped   (FAIL  ragged edges 129x136x72                      auto                   status 'success', cuda 'unspecified )
+KILLED        scalar-column-overread   (FAIL  poisoned padding, scalar path 100x72x37      auto                   7128 mismatches (first at row 0 col )
+KILLED        epilogue-row-bound   (FAIL  ragged edges 129x136x72                      auto                   0 mismatches (first at row -1 col -1)
+KILLED        reads-c-when-beta-zero   (FAIL  square 256                                   auto                   65536 mismatches (first at row 0 col)
+KILLED        int32-row-offset   (/tmp/tmp.3vUzc550eW/int32-row-offset/tests/test_hgemm.cu:438: cudaDeviceSynchronize() failed: an illegal memor)
+KILLED        vector-path-misaligned   (FAIL  misaligned A (+1 element)                    exercises the scalar load path)
+KILLED        causal-diagonal-off-by-one   (FAIL  uniform square-128 d64 causal bshd               auto/1-pass            mismatches 32406 (first 0), lse )
+KILLED        diagonal-tile-unmasked   (FAIL  uniform square-128 d64 causal bshd               auto/1-pass            mismatches 16108 (first 0), lse )
+KILLED        rescale-dropped   (FAIL  lookup  prefill-300 d64 full bhsd                auto/1-pass            mismatches 15256 (first 64), lse)
+KILLED        no-key-row-base   (FAIL  lookup  q-gt-k d64 full bhsd                     m16n64/split3          mismatches 19200 (first 0), lse )
+KILLED        gqa-head-mapping   (FAIL  lookup  decode-gqa d64 full bhsd                 auto/1-pass            mismatches 1024 (first 0), lse 0)
+KILLED        missing-v-barrier   (FAIL  lookup  square-128 d64 full bhsd                 auto/auto-split        mismatches 3200 (first 704), lse)
+KILLED        key-tail-overread   (/tmp/tmp.3vUzc550eW/key-tail-overread/tests/test_attention.cu:493: cudaDeviceSynchronize() failed: unspecified)
+KILLED        lse-base-2   (FAIL  lookup  square-128 d64 full bhsd                 auto/1-pass            mismatches 0 (first -1), lse 512)
+KILLED        combine-unnormalized   (FAIL  uniform decode-gqa d64 full bhsd                 auto/auto-split        mismatches 512 (first 0), lse 0,)
+KILLED        workspace-too-small   (/tmp/tmp.3vUzc550eW/workspace-too-small/tests/test_attention.cu:493: cudaDeviceSynchronize() failed: unspecifi)
+KILLED        output-aliasing-q   (FAIL  rejects o overlaps q                             -> success (want output overlaps an input), output unto)
+mutants survived: 0
+[03:34:46] done

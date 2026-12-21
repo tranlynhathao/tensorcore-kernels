@@ -1,0 +1,25 @@
+device: Tesla T4 (sm_75, 40 SMs), runtime 13000, driver 13000
+PASS  poisoned padding, scalar path 100x72x37      exercises the scalar load path
+FAIL  poisoned padding, scalar path 100x72x37      auto                   7128 mismatches (first at row 0 col 0), 0 stray writes
+PASS  poisoned padding, scalar path 100x72x37      naive                  bit-exact
+FAIL  poisoned padding, scalar path 100x72x37      wmma                   7128 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  poisoned padding, scalar path 100x72x37      mma128x128             7128 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  poisoned padding, scalar path 100x72x37      mma128x256             7128 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  poisoned padding, scalar path 100x72x37      mma256x128             7128 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  poisoned padding, scalar path 100x72x37      mma64x64               7128 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  poisoned padding, scalar path 100x72x37      mma128x128w8           7128 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  poisoned padding, scalar path 100x72x37      mma128x128-noswizzle   7128 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  poisoned padding, scalar path 100x72x37      mma128x128-1stage      7128 mismatches (first at row 0 col 0), 0 stray writes
+PASS  poisoned padding, vector path 100x72x64      exercises the vector load path
+PASS  poisoned padding, vector path 100x72x64      auto                   bit-exact
+PASS  poisoned padding, vector path 100x72x64      naive                  bit-exact
+PASS  poisoned padding, vector path 100x72x64      wmma                   bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x128             bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x256             bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma256x128             bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma64x64               bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x128w8           bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x128-noswizzle   bit-exact
+PASS  poisoned padding, vector path 100x72x64      mma128x128-1stage      bit-exact
+
+22 checks, 9 failed

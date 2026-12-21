@@ -66,4 +66,74 @@ Status hgemm(int64_t m, int64_t n, int64_t k, float alpha, const __half* A, int6
              const __half* B, int64_t ldb, float beta, __half* C, int64_t ldc,
              cudaStream_t stream = nullptr, const HgemmOptions& options = {}) noexcept;
 
+// ---------------------------------------------------------------------------------------------
+// Attention: O = softmax(scale * Q K^T + mask) V, FlashAttention-style (one pass over the keys,
+// online softmax, no seq_q x seq_k matrix in memory). FP16 inputs and output, FP32 accumulation.
+
+// Kernel configurations: rows of Q per block x keys per step, and how the warps share the work.
+enum class AttnAlgo : int {
+  kAuto = 0,
+  kM64N64 = 1,   // 4 warps, 16 rows each
+  kM128N64 = 2,  // 8 warps, 16 rows each
+  kM16N64 = 3,   // 4 warps on the same 16 rows, each on a quarter of every key block (decoding)
+};
+
+// Tensors are [batch, heads, seq, head_dim] in device memory. Strides are in elements, for the
+// batch, head and sequence dimensions; head_dim is contiguous. So both the [b, h, s, d] layout of
+// torch's scaled_dot_product_attention and the [b, s, h, d] layout of FlashAttention work
+// without a copy.
+struct AttentionArgs {
+  int64_t batch = 0;
+  int64_t heads_q = 0;
+  int64_t heads_kv = 0;  // heads_q must be a multiple: query head h uses key/value head h / (heads_q / heads_kv)
+  int64_t seq_q = 0;
+  int64_t seq_k = 0;
+  int64_t head_dim = 0;  // 64 or 128
+  const __half* q = nullptr;
+  int64_t q_strides[3] = {};
+  const __half* k = nullptr;
+  int64_t k_strides[3] = {};
+  const __half* v = nullptr;
+  int64_t v_strides[3] = {};
+  __half* o = nullptr;  // [batch, heads_q, seq_q, head_dim]
+  int64_t o_strides[3] = {};
+  float* lse = nullptr;  // optional, [batch, heads_q, seq_q] contiguous: log(sum(exp(scale * s)))
+  float scale = 0.f;     // softmax scale, finite and > 0; usually 1 / sqrt(head_dim)
+  // Query i sees key j when j <= i + seq_k - seq_q (aligned to the bottom-right corner, as in
+  // decoding with a KV cache; equal to the usual lower triangle when seq_q == seq_k). A query that
+  // sees no key gets O = 0 and lse = -inf.
+  bool causal = false;
+};
+
+struct AttentionOptions {
+  AttnAlgo algo = AttnAlgo::kAuto;
+  // Blocks that share the keys of one row block. 0 picks a count when the batch and heads alone
+  // would leave SMs idle (decoding, long contexts); 1 is a single pass. Above 1, each block writes
+  // a partial result to `workspace` and a second kernel combines them.
+  int num_splits = 0;
+  void* workspace = nullptr;  // 16-byte aligned device memory, see attention_plan
+  size_t workspace_bytes = 0;
+};
+
+// What attention() would run: the kernel, the split count and the workspace that split needs.
+// With num_splits == 0 the split is chosen as if the workspace were unlimited; when attention()
+// then gets less workspace than that, it runs a single pass instead.
+struct AttentionPlan {
+  AttnAlgo algo = AttnAlgo::kAuto;
+  int num_splits = 1;
+  size_t workspace_bytes = 0;
+};
+
+const char* attn_algo_name(AttnAlgo algo) noexcept;
+
+Status attention_plan(const AttentionArgs& args, const AttentionOptions& options, AttentionPlan* plan) noexcept;
+
+// Every argument is checked before any work is queued, as for hgemm: shapes and strides (no
+// int64 overflow; the output may not overlap itself), 16-byte aligned q, k, v, o with strides that
+// are multiples of 8, device memory of the current device, and no overlap between an output
+// (o, lse) and any other operand. Inputs may overlap each other, and a stride may be 0 (for
+// example K and V broadcast over the batch). Asynchronous, ordered on `stream`.
+Status attention(const AttentionArgs& args, cudaStream_t stream = nullptr,
+                 const AttentionOptions& options = {}) noexcept;
+
 }  // namespace tck

@@ -33,7 +33,9 @@ add_library(tck STATIC
   src/api.cu
   src/hgemm_simple.cu
   src/hgemm_wmma.cu
-  src/hgemm_mma.cu)
+  src/hgemm_mma.cu
+  src/attention.cu
+  src/attention_api.cu)
 target_include_directories(tck PUBLIC include PRIVATE src)
 target_compile_options(tck PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:${TCK_CUDA_FLAGS}>)
 target_link_libraries(tck PUBLIC CUDA::cudart)
@@ -44,6 +46,11 @@ target_include_directories(tck_test PRIVATE src tests)
 target_compile_options(tck_test PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:${TCK_CUDA_FLAGS}>)
 target_link_libraries(tck_test PRIVATE tck)
 
+add_executable(tck_test_attention tests/test_attention.cu)
+target_include_directories(tck_test_attention PRIVATE src tests)
+target_compile_options(tck_test_attention PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:${TCK_CUDA_FLAGS}>)
+target_link_libraries(tck_test_attention PRIVATE tck)
+
 if(TCK_BUILD_BENCH)
   add_executable(tck_bench bench/bench_hgemm.cu)
   target_include_directories(tck_bench PRIVATE src tests)
@@ -53,3 +60,4 @@ endif()
 
 enable_testing()
 add_test(NAME hgemm COMMAND tck_test)
+add_test(NAME attention COMMAND tck_test_attention)

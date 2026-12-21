@@ -1,0 +1,30 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- The CUDA compiler identification is NVIDIA 13.0.88 with host compiler GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include;/usr/local/cuda/targets/x86_64-linux/include/cccl (found version "13.0.88")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (2.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/tmp.3vUzc550eW/output-aliasing-q/build
+[ 11%] Building CUDA object CMakeFiles/tck.dir/src/api.cu.o
+[ 22%] Building CUDA object CMakeFiles/tck.dir/src/hgemm_simple.cu.o
+[ 33%] Building CUDA object CMakeFiles/tck.dir/src/hgemm_wmma.cu.o
+[ 44%] Building CUDA object CMakeFiles/tck.dir/src/hgemm_mma.cu.o
+[ 55%] Building CUDA object CMakeFiles/tck.dir/src/attention.cu.o
+[ 66%] Building CUDA object CMakeFiles/tck.dir/src/attention_api.cu.o
+[ 77%] Linking CUDA static library libtck.a
+[ 77%] Built target tck
+[ 88%] Building CUDA object CMakeFiles/tck_test_attention.dir/tests/test_attention.cu.o
+[100%] Linking CUDA executable tck_test_attention
+[100%] Built target tck_test_attention

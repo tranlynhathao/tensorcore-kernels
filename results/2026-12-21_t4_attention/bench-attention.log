@@ -1,0 +1,147 @@
+/content/tensorcore-kernels/bench/bench_attention.py:151: UserWarning: Memory efficient kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1240.)
+  return F.scaled_dot_product_attention(p.q, k, v, is_causal=p.causal)
+/content/tensorcore-kernels/bench/bench_attention.py:151: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:600.)
+  return F.scaled_dot_product_attention(p.q, k, v, is_causal=p.causal)
+/content/tensorcore-kernels/bench/bench_attention.py:151: UserWarning: Flash attention kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1242.)
+  return F.scaled_dot_product_attention(p.q, k, v, is_causal=p.causal)
+/content/tensorcore-kernels/bench/bench_attention.py:151: UserWarning: Flash attention only supports gpu architectures in the range [sm80, sm121]. Attempting to run on a sm 7.5 gpu. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:457.)
+  return F.scaled_dot_product_attention(p.q, k, v, is_causal=p.causal)
+/content/tensorcore-kernels/bench/bench_attention.py:151: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:1244.)
+  return F.scaled_dot_product_attention(p.q, k, v, is_causal=p.causal)
+/content/tensorcore-kernels/bench/bench_attention.py:151: UserWarning: cuDNN attention has been runtime disabled. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:922.)
+  return F.scaled_dot_product_attention(p.q, k, v, is_causal=p.causal)
+device: Tesla T4, torch 2.14.1+cu130, CUDA 13.0, flash-attn 1.0.9
+--- prefill
+d64-s1k                tck                1.4094 ms   24.38 TFLOPS    23.8 GB/s  t/t(tck) 1.000
+d64-s1k                tck-1pass          1.4158 ms   24.27 TFLOPS    23.7 GB/s  t/t(tck) 1.001
+d64-s1k                sdpa-efficient     2.9864 ms   11.51 TFLOPS    11.2 GB/s  t/t(tck) 2.112
+d64-s1k                sdpa-math         26.6487 ms    1.29 TFLOPS     1.3 GB/s  t/t(tck) 18.888
+d64-s1k                sdpa-flash      skipped: No available kernel. Aborting execution.
+d64-s1k                flash-attn-1       3.1962 ms   10.75 TFLOPS    10.5 GB/s  t/t(tck) 2.268
+d64-s1k-causal         tck                0.7984 ms   21.54 TFLOPS    42.0 GB/s  t/t(tck) 1.000
+d64-s1k-causal         tck-1pass          0.7885 ms   21.81 TFLOPS    42.6 GB/s  t/t(tck) 0.998
+d64-s1k-causal         sdpa-efficient     1.5198 ms   11.32 TFLOPS    22.1 GB/s  t/t(tck) 1.898
+d64-s1k-causal         sdpa-math         32.5970 ms    0.53 TFLOPS     1.0 GB/s  t/t(tck) 40.765
+d64-s1k-causal         sdpa-flash      skipped: No available kernel. Aborting execution.
+d64-s1k-causal         flash-attn-1       1.9395 ms    8.87 TFLOPS    17.3 GB/s  t/t(tck) 2.436
+d64-s4k                tck                5.5316 ms   24.85 TFLOPS     6.1 GB/s  t/t(tck) 1.000
+d64-s4k                tck-1pass          5.5604 ms   24.72 TFLOPS     6.0 GB/s  t/t(tck) 0.999
+d64-s4k                sdpa-efficient    12.1876 ms   11.28 TFLOPS     2.8 GB/s  t/t(tck) 2.201
+d64-s4k                sdpa-math        102.4108 ms    1.34 TFLOPS     0.3 GB/s  t/t(tck) 18.610
+d64-s4k                sdpa-flash      skipped: No available kernel. Aborting execution.
+d64-s4k                flash-attn-1      12.5850 ms   10.92 TFLOPS     2.7 GB/s  t/t(tck) 2.295
+d64-s4k-causal         tck                2.5887 ms   26.55 TFLOPS    13.0 GB/s  t/t(tck) 1.000
+d64-s4k-causal         tck-1pass          2.5432 ms   27.03 TFLOPS    13.2 GB/s  t/t(tck) 0.995
+d64-s4k-causal         sdpa-efficient     5.4641 ms   12.58 TFLOPS     6.1 GB/s  t/t(tck) 2.116
+d64-s4k-causal         sdpa-math        129.4111 ms    0.53 TFLOPS     0.3 GB/s  t/t(tck) 49.730
+d64-s4k-causal         sdpa-flash      skipped: No available kernel. Aborting execution.
+d64-s4k-causal         flash-attn-1       4.9570 ms   13.87 TFLOPS     6.8 GB/s  t/t(tck) 1.902
+d64-s16k-causal        tck               10.8081 ms   25.43 TFLOPS     3.1 GB/s  t/t(tck) 1.000
+d64-s16k-causal        tck-1pass         10.8528 ms   25.33 TFLOPS     3.1 GB/s  t/t(tck) 1.000
+d64-s16k-causal        sdpa-efficient    24.7951 ms   11.09 TFLOPS     1.4 GB/s  t/t(tck) 2.290
+d64-s16k-causal        sdpa-math       skipped: score matrix above 4 GiB
+d64-s16k-causal        sdpa-flash      skipped: No available kernel. Aborting execution.
+d64-s16k-causal        flash-attn-1      19.5256 ms   14.08 TFLOPS     1.7 GB/s  t/t(tck) 1.819
+d128-s1k               tck                3.2399 ms   21.21 TFLOPS    20.7 GB/s  t/t(tck) 1.000
+d128-s1k               tck-1pass          3.1828 ms   21.59 TFLOPS    21.1 GB/s  t/t(tck) 0.998
+d128-s1k               sdpa-efficient     6.4086 ms   10.72 TFLOPS    10.5 GB/s  t/t(tck) 2.001
+d128-s1k               sdpa-math         34.8385 ms    1.97 TFLOPS     1.9 GB/s  t/t(tck) 10.791
+d128-s1k               sdpa-flash      skipped: No available kernel. Aborting execution.
+d128-s1k               flash-attn-1       7.9502 ms    8.64 TFLOPS     8.4 GB/s  t/t(tck) 2.464
+d128-s1k-causal        tck                1.8284 ms   18.81 TFLOPS    36.7 GB/s  t/t(tck) 1.000
+d128-s1k-causal        tck-1pass          1.7834 ms   19.29 TFLOPS    37.6 GB/s  t/t(tck) 0.999
+d128-s1k-causal        sdpa-efficient     3.3295 ms   10.33 TFLOPS    20.2 GB/s  t/t(tck) 1.857
+d128-s1k-causal        sdpa-math         40.6856 ms    0.85 TFLOPS     1.6 GB/s  t/t(tck) 22.649
+d128-s1k-causal        sdpa-flash      skipped: No available kernel. Aborting execution.
+d128-s1k-causal        flash-attn-1       4.5974 ms    7.48 TFLOPS    14.6 GB/s  t/t(tck) 2.544
+d128-s4k               tck               12.0096 ms   22.89 TFLOPS     5.6 GB/s  t/t(tck) 1.000
+d128-s4k               tck-1pass         12.0844 ms   22.75 TFLOPS     5.6 GB/s  t/t(tck) 1.017
+d128-s4k               sdpa-efficient    27.1190 ms   10.14 TFLOPS     2.5 GB/s  t/t(tck) 2.250
+d128-s4k               sdpa-math        129.3320 ms    2.13 TFLOPS     0.5 GB/s  t/t(tck) 11.112
+d128-s4k               sdpa-flash      skipped: No available kernel. Aborting execution.
+d128-s4k               flash-attn-1      30.1151 ms    9.13 TFLOPS     2.2 GB/s  t/t(tck) 2.573
+d128-s4k-causal        tck                6.4138 ms   21.43 TFLOPS    10.5 GB/s  t/t(tck) 1.000
+d128-s4k-causal        tck-1pass          6.4185 ms   21.42 TFLOPS    10.5 GB/s  t/t(tck) 1.000
+d128-s4k-causal        sdpa-efficient    13.8417 ms    9.93 TFLOPS     4.8 GB/s  t/t(tck) 2.104
+d128-s4k-causal        sdpa-math        154.0463 ms    0.89 TFLOPS     0.4 GB/s  t/t(tck) 23.920
+d128-s4k-causal        sdpa-flash      skipped: No available kernel. Aborting execution.
+d128-s4k-causal        flash-attn-1      16.2627 ms    8.45 TFLOPS     4.1 GB/s  t/t(tck) 2.502
+d128-s16k-causal       tck               21.8751 ms   25.13 TFLOPS     3.1 GB/s  t/t(tck) 1.000
+d128-s16k-causal       tck-1pass         21.9279 ms   25.07 TFLOPS     3.1 GB/s  t/t(tck) 1.005
+d128-s16k-causal       sdpa-efficient    49.6865 ms   11.07 TFLOPS     1.4 GB/s  t/t(tck) 2.257
+d128-s16k-causal       sdpa-math       skipped: score matrix above 4 GiB
+d128-s16k-causal       sdpa-flash      skipped: No available kernel. Aborting execution.
+d128-s16k-causal       flash-attn-1      57.8949 ms    9.50 TFLOPS     1.2 GB/s  t/t(tck) 2.645
+gqa32x8-s4k-causal     tck                6.3815 ms   21.54 TFLOPS     2.6 GB/s  t/t(tck) 1.000
+gqa32x8-s4k-causal     tck-1pass          6.1949 ms   22.19 TFLOPS     2.7 GB/s  t/t(tck) 0.998
+gqa32x8-s4k-causal     sdpa-efficient    13.9223 ms    9.87 TFLOPS     1.2 GB/s  t/t(tck) 2.192
+gqa32x8-s4k-causal     sdpa-math        156.0105 ms    0.88 TFLOPS     0.1 GB/s  t/t(tck) 24.621
+gqa32x8-s4k-causal     sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-s4k-causal     flash-attn-1      16.2304 ms    8.47 TFLOPS     1.0 GB/s  t/t(tck) 2.590
+--- decode
+gqa32x8-b1-k1k         tck                0.0389 ms    0.43 TFLOPS   107.8 GB/s  t/t(tck) 1.000
+gqa32x8-b1-k1k         tck-1pass          0.0500 ms    0.34 TFLOPS    84.0 GB/s  t/t(tck) 1.292
+gqa32x8-b1-k1k         sdpa-efficient     0.1393 ms    0.12 TFLOPS    30.1 GB/s  t/t(tck) 3.569
+gqa32x8-b1-k1k         sdpa-math          0.6574 ms    0.03 TFLOPS     6.4 GB/s  t/t(tck) 16.877
+gqa32x8-b1-k1k         sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-b1-k1k         flash-attn-1       0.1163 ms    0.14 TFLOPS    36.1 GB/s  t/t(tck) 2.978
+gqa32x8-b1-k4k         tck                0.1028 ms    0.65 TFLOPS   163.2 GB/s  t/t(tck) 1.000
+gqa32x8-b1-k4k         tck-1pass          0.1515 ms    0.44 TFLOPS   110.8 GB/s  t/t(tck) 1.464
+gqa32x8-b1-k4k         sdpa-efficient     0.3628 ms    0.18 TFLOPS    46.2 GB/s  t/t(tck) 3.543
+gqa32x8-b1-k4k         sdpa-math          2.5212 ms    0.03 TFLOPS     6.7 GB/s  t/t(tck) 24.537
+gqa32x8-b1-k4k         sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-b1-k4k         flash-attn-1       0.3710 ms    0.18 TFLOPS    45.2 GB/s  t/t(tck) 3.608
+gqa32x8-b1-k16k        tck                0.2715 ms    0.99 TFLOPS   247.2 GB/s  t/t(tck) 1.000
+gqa32x8-b1-k16k        tck-1pass          0.5924 ms    0.45 TFLOPS   113.3 GB/s  t/t(tck) 2.167
+gqa32x8-b1-k16k        sdpa-efficient     1.2988 ms    0.21 TFLOPS    51.7 GB/s  t/t(tck) 4.764
+gqa32x8-b1-k16k        sdpa-math          8.1265 ms    0.03 TFLOPS     8.3 GB/s  t/t(tck) 29.930
+gqa32x8-b1-k16k        sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-b1-k16k        flash-attn-1       1.1204 ms    0.24 TFLOPS    59.9 GB/s  t/t(tck) 4.128
+gqa32x8-b1-k64k        tck                1.0022 ms    1.07 TFLOPS   267.8 GB/s  t/t(tck) 1.000
+gqa32x8-b1-k64k        tck-1pass          2.4023 ms    0.45 TFLOPS   111.7 GB/s  t/t(tck) 2.380
+gqa32x8-b1-k64k        sdpa-efficient     5.0975 ms    0.21 TFLOPS    52.7 GB/s  t/t(tck) 5.083
+gqa32x8-b1-k64k        sdpa-math         32.5550 ms    0.03 TFLOPS     8.2 GB/s  t/t(tck) 32.513
+gqa32x8-b1-k64k        sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-b1-k64k        flash-attn-1       4.4052 ms    0.24 TFLOPS    60.9 GB/s  t/t(tck) 4.395
+gqa32x8-b8-k4k         tck                0.5199 ms    1.03 TFLOPS   258.2 GB/s  t/t(tck) 1.000
+gqa32x8-b8-k4k         tck-1pass          0.5120 ms    1.05 TFLOPS   262.1 GB/s  t/t(tck) 1.002
+gqa32x8-b8-k4k         sdpa-efficient     2.3245 ms    0.23 TFLOPS    57.7 GB/s  t/t(tck) 4.471
+gqa32x8-b8-k4k         sdpa-math         16.1694 ms    0.03 TFLOPS     8.3 GB/s  t/t(tck) 31.158
+gqa32x8-b8-k4k         sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-b8-k4k         flash-attn-1       2.3573 ms    0.23 TFLOPS    56.9 GB/s  t/t(tck) 4.559
+gqa32x8-b8-k16k        tck                1.9692 ms    1.09 TFLOPS   272.6 GB/s  t/t(tck) 1.000
+gqa32x8-b8-k16k        tck-1pass          1.9722 ms    1.09 TFLOPS   272.2 GB/s  t/t(tck) 1.000
+gqa32x8-b8-k16k        sdpa-efficient     9.1546 ms    0.23 TFLOPS    58.6 GB/s  t/t(tck) 4.636
+gqa32x8-b8-k16k        sdpa-math         64.3625 ms    0.03 TFLOPS     8.3 GB/s  t/t(tck) 32.708
+gqa32x8-b8-k16k        sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-b8-k16k        flash-attn-1       9.0541 ms    0.24 TFLOPS    59.3 GB/s  t/t(tck) 4.595
+gqa32x8-b32-k4k        tck                2.0398 ms    1.05 TFLOPS   263.2 GB/s  t/t(tck) 1.000
+gqa32x8-b32-k4k        tck-1pass          2.0454 ms    1.05 TFLOPS   262.5 GB/s  t/t(tck) 0.999
+gqa32x8-b32-k4k        sdpa-efficient     8.0749 ms    0.27 TFLOPS    66.5 GB/s  t/t(tck) 3.964
+gqa32x8-b32-k4k        sdpa-math         64.9482 ms    0.03 TFLOPS     8.3 GB/s  t/t(tck) 31.779
+gqa32x8-b32-k4k        sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-b32-k4k        flash-attn-1       9.2388 ms    0.23 TFLOPS    58.1 GB/s  t/t(tck) 4.524
+mha32-b1-k4k           tck                0.3328 ms    0.20 TFLOPS   201.7 GB/s  t/t(tck) 1.000
+mha32-b1-k4k           tck-1pass          0.3335 ms    0.20 TFLOPS   201.2 GB/s  t/t(tck) 1.000
+mha32-b1-k4k           sdpa-efficient     0.3900 ms    0.17 TFLOPS   172.1 GB/s  t/t(tck) 1.173
+mha32-b1-k4k           sdpa-math          2.5302 ms    0.03 TFLOPS    26.5 GB/s  t/t(tck) 7.601
+mha32-b1-k4k           sdpa-flash      skipped: No available kernel. Aborting execution.
+mha32-b1-k4k           flash-attn-1       0.3707 ms    0.18 TFLOPS   181.0 GB/s  t/t(tck) 1.110
+mha32-b1-k16k          tck                1.2575 ms    0.21 TFLOPS   213.5 GB/s  t/t(tck) 1.000
+mha32-b1-k16k          tck-1pass          1.2578 ms    0.21 TFLOPS   213.4 GB/s  t/t(tck) 1.000
+mha32-b1-k16k          sdpa-efficient     1.4028 ms    0.19 TFLOPS   191.4 GB/s  t/t(tck) 1.143
+mha32-b1-k16k          sdpa-math          9.7571 ms    0.03 TFLOPS    27.5 GB/s  t/t(tck) 7.771
+mha32-b1-k16k          sdpa-flash      skipped: No available kernel. Aborting execution.
+mha32-b1-k16k          flash-attn-1       1.3844 ms    0.19 TFLOPS   193.9 GB/s  t/t(tck) 1.122
+mha16-d64-b8-k4k       tck                0.5098 ms    0.26 TFLOPS   263.3 GB/s  t/t(tck) 1.000
+mha16-d64-b8-k4k       tck-1pass          0.5097 ms    0.26 TFLOPS   263.3 GB/s  t/t(tck) 1.000
+mha16-d64-b8-k4k       sdpa-efficient     0.9155 ms    0.15 TFLOPS   146.6 GB/s  t/t(tck) 1.796
+mha16-d64-b8-k4k       sdpa-math          4.1516 ms    0.03 TFLOPS    32.3 GB/s  t/t(tck) 8.162
+mha16-d64-b8-k4k       sdpa-flash      skipped: No available kernel. Aborting execution.
+mha16-d64-b8-k4k       flash-attn-1       0.7381 ms    0.18 TFLOPS   181.8 GB/s  t/t(tck) 1.436
+gqa32x8-b4-q4-k4k      tck                0.2847 ms    3.77 TFLOPS   235.7 GB/s  t/t(tck) 1.000
+gqa32x8-b4-q4-k4k      tck-1pass          0.2792 ms    3.85 TFLOPS   240.4 GB/s  t/t(tck) 1.000
+gqa32x8-b4-q4-k4k      sdpa-efficient     1.1489 ms    0.93 TFLOPS    58.4 GB/s  t/t(tck) 4.085
+gqa32x8-b4-q4-k4k      sdpa-math          8.9688 ms    0.12 TFLOPS     7.5 GB/s  t/t(tck) 31.827
+gqa32x8-b4-q4-k4k      sdpa-flash      skipped: No available kernel. Aborting execution.
+gqa32x8-b4-q4-k4k      flash-attn-1       1.3578 ms    0.79 TFLOPS    49.4 GB/s  t/t(tck) 4.820

@@ -26,11 +26,8 @@ jobs:
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTCK_WERROR=ON -DTCK_PTXAS_VERBOSE=ON
       - name: Build library, tests and benchmark
         run: cmake --build build 2>&1 | tee build.log
-      - name: No register spills
-        run: |
-          if grep -E "[1-9][0-9]* bytes spill (stores|loads)" build.log; then
-            echo "a kernel spills registers"; exit 1
-          fi
+      - name: No register spills (except measured, listed ones)
+        run: python3 scripts/check_spills.py build.log
       - name: Check scripts
         run: |
           python3 -m py_compile scripts/*.py demo/*.py python/setup.py python/tck/*.py python/tests/*.py

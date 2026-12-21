@@ -4,6 +4,7 @@
 #
 #   scripts/t4_suite.sh OUT_DIR PHASE...
 #   phases: build test sanitize big mutation bench accuracy profile fixedclock clocks python
+#           attn-test attn-sanitize fa1 attn-bench attn-fixedclock attn-profile
 #           (or: all, which runs them in this order)
 #
 # Every phase writes its full log to OUT_DIR and stops the script on failure.
@@ -13,7 +14,8 @@ cd "$(dirname "$0")/.."
 out=${1:?usage: t4_suite.sh OUT_DIR PHASE...}
 shift
 phases=${*:-all}
-[[ "$phases" == all ]] && phases="build test sanitize big mutation bench accuracy profile fixedclock clocks python"
+[[ "$phases" == all ]] && phases="build test sanitize big mutation bench accuracy profile fixedclock clocks python
+  attn-test attn-sanitize fa1 attn-bench attn-fixedclock attn-profile"
 mkdir -p "$out"
 cuda_bin=${CUDA_HOME:-/usr/local/cuda}/bin
 export PATH="$cuda_bin:$PATH"
@@ -34,6 +36,7 @@ run_phase() {
       >"$out/configure.log" 2>&1
     cmake --build build -j"$(nproc)" >"$out/build.log" 2>&1
     grep -E "Function properties|Used [0-9]+ registers|spill" "$out/build.log" >"$out/ptxas.txt" || true
+    python3 scripts/check_spills.py "$out/build.log" | tail -1
     ;;
   test)
     ./build/tck_test >"$out/test.log" 2>&1
@@ -99,6 +102,54 @@ run_phase() {
     pip install --no-build-isolation -v ./python >"$out/python-build.log" 2>&1
     python -m pytest -q python/tests >"$out/python-test.log" 2>&1
     tail -1 "$out/python-test.log"
+    ;;
+  attn-test)
+    ./build/tck_test_attention >"$out/attn-test.log" 2>&1
+    tail -1 "$out/attn-test.log"
+    ;;
+  attn-sanitize)
+    for tool in memcheck racecheck synccheck initcheck; do
+      compute-sanitizer --tool "$tool" --error-exitcode 1 ./build/tck_test_attention --quick \
+        >"$out/attn-sanitizer-$tool.log" 2>&1
+      log "$tool: $(grep -E 'ERROR SUMMARY|RACECHECK SUMMARY' "$out/attn-sanitizer-$tool.log" | tail -1)"
+    done
+    ;;
+  fa1)
+    # FlashAttention 1.0.9 as a baseline (the phases below skip it when it is not installed).
+    python3 -c "import flash_attn" 2>/dev/null || scripts/build_flash_attn1.sh /tmp/flash-attention-1 "$out/fa1-build.log"
+    ;;
+  attn-bench)
+    # Needs the python phase (and fa1 for the FlashAttention 1 column).
+    nvidia-smi --query-gpu=timestamp,clocks.sm,clocks.mem,power.draw,temperature.gpu,clocks_throttle_reasons.active \
+      --format=csv -lms 250 >"$out/attn-clocks.csv" 2>&1 &
+    local smi=$!
+    python3 bench/bench_attention.py --rounds 15 --out "$out" >"$out/bench-attention.log" 2>&1
+    kill "$smi" 2>/dev/null || true
+    tail -3 "$out/bench-attention.log"
+    ;;
+  attn-fixedclock)
+    # One call per implementation and shape at the fixed 585 MHz base clock, caches flushed; only
+    # the kernels inside the NVTX range "measure" are profiled (not input setup or the reference).
+    mkdir -p "$out/attn-fixedclock"
+    python3 bench/bench_attention.py --list-shapes all | while read -r tag; do
+      for impl in tck sdpa-efficient flash-attn-1; do
+        ncu --target-processes all --clock-control base --cache-control all --nvtx --nvtx-include "measure/" \
+          --metrics gpu__time_duration.sum,sm__cycles_elapsed.avg.per_second,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,dram__bytes_read.sum \
+          --csv --page raw python3 bench/bench_attention.py --once "$impl" "$tag" --once-reps 1 \
+          </dev/null >"$out/attn-fixedclock/$tag-$impl.csv" 2>"$out/attn-fixedclock/$tag-$impl.log"
+      done
+    done
+    ls "$out/attn-fixedclock"/*.csv | wc -l | sed 's/^/fixed-clock runs: /'
+    ;;
+  attn-profile)
+    # Full sections for one prefill shape, tck against both baselines.
+    for impl in tck sdpa-efficient flash-attn-1; do
+      ncu --target-processes all --clock-control base --cache-control all --nvtx --nvtx-include "measure/" \
+        --section SpeedOfLight --section Occupancy --section LaunchStats --section WarpStateStats \
+        --section InstructionStats --section ComputeWorkloadAnalysis --section MemoryWorkloadAnalysis \
+        --csv --page details python3 bench/bench_attention.py --once "$impl" d128-s4k-causal --once-reps 1 \
+        >"$out/attn-ncu-d128-s4k-causal-$impl.csv" 2>"$out/attn-ncu-d128-s4k-causal-$impl.log"
+    done
     ;;
   *)
     echo "unknown phase: $1" >&2
