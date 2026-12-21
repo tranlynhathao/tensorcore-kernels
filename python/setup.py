@@ -12,7 +12,14 @@ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
 
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(here)
-kernels = ["api.cu", "hgemm_simple.cu", "hgemm_wmma.cu", "hgemm_mma.cu"]
+kernels = [
+    "api.cu",
+    "hgemm_simple.cu",
+    "hgemm_wmma.cu",
+    "hgemm_mma.cu",
+    "attention.cu",
+    "attention_api.cu",
+]
 
 setup(
     name="tck",
