@@ -31,26 +31,6 @@ bool overlaps(const void *a, int64_t a_bytes, const void *b, int64_t b_bytes) {
   return a0 < b0 + uintptr_t(b_bytes) && b0 < a0 + uintptr_t(a_bytes);
 }
 
-Status check_device_memory(const void *ptr, int64_t bytes, int device) {
-  cudaPointerAttributes attr{};
-  if (cudaPointerGetAttributes(&attr, ptr) != cudaSuccess) {
-    (void)cudaGetLastError(); // the failed query left a (non-sticky) error behind
-    return Status::kNotDeviceMemory;
-  }
-  if (attr.type == cudaMemoryTypeManaged) return Status::kSuccess;
-  if (attr.type != cudaMemoryTypeDevice || attr.device != device) return Status::kNotDeviceMemory;
-  // The last byte must belong to device memory too. This catches the common slicing mistakes;
-  // it cannot prove the whole span lies in one allocation.
-  const auto *last = static_cast<const unsigned char *>(ptr) + (bytes - 1);
-  cudaPointerAttributes last_attr{};
-  if (cudaPointerGetAttributes(&last_attr, last) != cudaSuccess) {
-    (void)cudaGetLastError();
-    return Status::kNotDeviceMemory;
-  }
-  if (last_attr.type != cudaMemoryTypeDevice || last_attr.device != device) return Status::kNotDeviceMemory;
-  return Status::kSuccess;
-}
-
 bool is_valid_algo(Algo algo) {
   const int v = static_cast<int>(algo);
   return v >= static_cast<int>(Algo::kAuto) && v <= static_cast<int>(Algo::kMma128x128SingleStage);
@@ -70,6 +50,26 @@ Algo pick_auto(int64_t m, int64_t n, int sm_count) {
 } // namespace
 
 namespace detail {
+
+Status check_device_memory(const void *ptr, int64_t bytes, int device) noexcept {
+  cudaPointerAttributes attr{};
+  if (cudaPointerGetAttributes(&attr, ptr) != cudaSuccess) {
+    (void)cudaGetLastError(); // the failed query left a (non-sticky) error behind
+    return Status::kNotDeviceMemory;
+  }
+  if (attr.type == cudaMemoryTypeManaged) return Status::kSuccess;
+  if (attr.type != cudaMemoryTypeDevice || attr.device != device) return Status::kNotDeviceMemory;
+  // The last byte must belong to device memory too. This catches the common slicing mistakes;
+  // it cannot prove the whole span lies in one allocation.
+  const auto *last = static_cast<const unsigned char *>(ptr) + (bytes - 1);
+  cudaPointerAttributes last_attr{};
+  if (cudaPointerGetAttributes(&last_attr, last) != cudaSuccess) {
+    (void)cudaGetLastError();
+    return Status::kNotDeviceMemory;
+  }
+  if (last_attr.type != cudaMemoryTypeDevice || last_attr.device != device) return Status::kNotDeviceMemory;
+  return Status::kSuccess;
+}
 
 bool vector_loads_ok(const GemmParams &p) noexcept {
   const auto a = reinterpret_cast<uintptr_t>(p.A);
@@ -150,10 +150,10 @@ Status hgemm(
     (void)cudaGetLastError();
     return Status::kCudaError;
   }
-  if (Status s = check_device_memory(C, c_bytes, device); s != Status::kSuccess) return s;
+  if (Status s = detail::check_device_memory(C, c_bytes, device); s != Status::kSuccess) return s;
   if (reads_ab) {
-    if (Status s = check_device_memory(A, a_bytes, device); s != Status::kSuccess) return s;
-    if (Status s = check_device_memory(B, b_bytes, device); s != Status::kSuccess) return s;
+    if (Status s = detail::check_device_memory(A, a_bytes, device); s != Status::kSuccess) return s;
+    if (Status s = detail::check_device_memory(B, b_bytes, device); s != Status::kSuccess) return s;
   }
 
   Algo algo = options.algo == Algo::kAuto ? pick_auto(m, n, sms) : options.algo;

@@ -40,4 +40,7 @@ cudaError_t launch_naive(const GemmParams &p, cudaStream_t stream) noexcept;
 cudaError_t launch_wmma(const GemmParams &p, cudaStream_t stream) noexcept;
 cudaError_t launch_mma(const GemmParams &p, Algo algo, cudaStream_t stream) noexcept;
 
+// Device memory of `device` at ptr and at ptr + bytes - 1 (or managed memory).
+Status check_device_memory(const void *ptr, int64_t bytes, int device) noexcept;
+
 } // namespace tck::detail
