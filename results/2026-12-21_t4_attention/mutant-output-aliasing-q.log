@@ -1,0 +1,39 @@
+device: Tesla T4 (sm_75)
+PASS  seq_k = 0 gives O = 0 and lse = -inf (auto)
+PASS  seq_k = 0 gives O = 0 and lse = -inf (m64n64)
+PASS  seq_k = 0 gives O = 0 and lse = -inf (m128n64)
+PASS  seq_k = 0 gives O = 0 and lse = -inf (m16n64)
+PASS  empty problem (batch = 0) succeeds
+PASS  empty problem (heads_q = 0) succeeds
+PASS  empty problem (seq_q = 0) succeeds
+PASS  rejects head_dim 96                              -> invalid value (want invalid value), output untouched: yes
+PASS  rejects negative seq_k                           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects heads_q not a multiple of heads_kv       -> invalid value (want invalid value), output untouched: yes
+PASS  rejects heads_kv 0                               -> invalid value (want invalid value), output untouched: yes
+PASS  rejects scale 0                                  -> invalid value (want invalid value), output untouched: yes
+PASS  rejects scale NaN                                -> invalid value (want invalid value), output untouched: yes
+PASS  rejects scale negative                           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects seq_q above 2^31 - 257                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects rows (seq_q * group) overflow int        -> invalid value (want invalid value), output untouched: yes
+PASS  rejects q null                                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects k null                                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects o null                                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects q misaligned (8 bytes)                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects row stride not a multiple of 8           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects negative stride                          -> invalid value (want invalid value), output untouched: yes
+PASS  rejects stride overflow                          -> invalid value (want invalid value), output untouched: yes
+PASS  rejects output rows overlap each other           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects output heads overlap (stride 0)          -> invalid value (want invalid value), output untouched: yes
+FAIL  rejects o overlaps q                             -> success (want output overlaps an input), output untouched: yes
+PASS  rejects o is k                                   -> output overlaps an input (want output overlaps an input), output untouched: yes
+PASS  rejects lse overlaps o                           -> output overlaps an input (want output overlaps an input), output untouched: yes
+PASS  rejects lse misaligned                           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects q in host memory                         -> pointer is not device memory of the current device (want pointer is not device memory of the current device), output untouched: yes
+PASS  rejects k extends past its allocation            -> pointer is not device memory of the current device (want pointer is not device memory of the current device), output untouched: yes
+PASS  rejects unknown algo                             -> invalid value (want invalid value), output untouched: yes
+PASS  rejects negative num_splits                      -> invalid value (want invalid value), output untouched: yes
+PASS  rejects explicit split without workspace         -> invalid value (want invalid value), output untouched: yes
+PASS  rejects workspace overlaps the output            -> output overlaps an input (want output overlaps an input), output untouched: yes
+PASS  base case of the validation tests succeeds
+PASS  two-split call with its workspace succeeds (528 bytes)
+37 checks, 1 failed

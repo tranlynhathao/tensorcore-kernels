@@ -1,0 +1,242 @@
+device: Tesla T4 (sm_75)
+FAIL  lookup  prefill-300 d64 full bhsd                auto/1-pass            mismatches 15256 (first 64), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                auto/auto-split        mismatches 10976 (first 64), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                auto/split3            mismatches 8798 (first 192), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                m64n64/1-pass          mismatches 15256 (first 64), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                m64n64/auto-split      mismatches 10976 (first 64), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                m64n64/split3          mismatches 8798 (first 192), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                m128n64/1-pass         mismatches 15256 (first 64), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                m128n64/auto-split     mismatches 10976 (first 64), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                m128n64/split3         mismatches 8798 (first 192), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                m16n64/1-pass          mismatches 15256 (first 64), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                m16n64/auto-split      mismatches 15256 (first 64), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 full bhsd                m16n64/split3          mismatches 8798 (first 192), lse 0, stray 0, status success
+PASS  uniform prefill-300 d64 full bhsd                auto/1-pass            mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                auto/split3            mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                m64n64/1-pass          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                m64n64/auto-split      mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                m128n64/auto-split     mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                m128n64/split3         mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                m16n64/1-pass          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                m16n64/auto-split      mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 full bhsd                m16n64/split3          mismatches 0 (first -1), lse 0, status success
+FAIL  numeric prefill-300 d64 full bhsd                auto/1-pass            sigma 1  rms 2^-1.11  max err/bound 1057.025  violations 14921  nan 0  lse max err 1.28e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                auto/auto-split        sigma 1  rms 2^-1.57  max err/bound 727.320  violations 14926  nan 0  lse max err 9.39e-07 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                auto/split3            sigma 1  rms 2^-1.90  max err/bound 565.941  violations 13971  nan 0  lse max err 1.04e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m64n64/1-pass          sigma 1  rms 2^-1.11  max err/bound 1057.025  violations 14921  nan 0  lse max err 1.28e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m64n64/auto-split      sigma 1  rms 2^-1.57  max err/bound 727.320  violations 14926  nan 0  lse max err 9.39e-07 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m64n64/split3          sigma 1  rms 2^-1.90  max err/bound 565.941  violations 13971  nan 0  lse max err 1.04e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m128n64/1-pass         sigma 1  rms 2^-1.11  max err/bound 1057.025  violations 14921  nan 0  lse max err 1.28e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m128n64/auto-split     sigma 1  rms 2^-1.57  max err/bound 727.320  violations 14926  nan 0  lse max err 9.39e-07 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m128n64/split3         sigma 1  rms 2^-1.90  max err/bound 565.941  violations 13971  nan 0  lse max err 1.04e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m16n64/1-pass          sigma 1  rms 2^-0.82  max err/bound 1232.989  violations 18884  nan 0  lse max err 1.06e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m16n64/auto-split      sigma 1  rms 2^-0.82  max err/bound 1232.989  violations 18884  nan 0  lse max err 1.06e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m16n64/split3          sigma 1  rms 2^-1.69  max err/bound 582.995  violations 18579  nan 0  lse max err 9.39e-07 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                auto/1-pass            sigma 2  rms 2^-0.25  max err/bound 35253.312  violations 15438  nan 0  lse max err 5.91e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                auto/auto-split        sigma 2  rms 2^-0.74  max err/bound 25577.174  violations 15439  nan 0  lse max err 4.96e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                auto/split3            sigma 2  rms 2^-1.13  max err/bound 21275.039  violations 14584  nan 0  lse max err 4.96e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m64n64/1-pass          sigma 2  rms 2^-0.25  max err/bound 35253.312  violations 15438  nan 0  lse max err 5.91e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m64n64/auto-split      sigma 2  rms 2^-0.74  max err/bound 25577.174  violations 15439  nan 0  lse max err 4.96e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m64n64/split3          sigma 2  rms 2^-1.13  max err/bound 21275.039  violations 14584  nan 0  lse max err 4.96e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m128n64/1-pass         sigma 2  rms 2^-0.25  max err/bound 35253.312  violations 15438  nan 0  lse max err 5.91e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m128n64/auto-split     sigma 2  rms 2^-0.74  max err/bound 25577.174  violations 15439  nan 0  lse max err 4.96e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m128n64/split3         sigma 2  rms 2^-1.13  max err/bound 21275.039  violations 14584  nan 0  lse max err 4.96e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m16n64/1-pass          sigma 2  rms 2^-0.17  max err/bound 61772.469  violations 19041  nan 0  lse max err 5.89e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m16n64/auto-split      sigma 2  rms 2^-0.17  max err/bound 61772.469  violations 19041  nan 0  lse max err 5.89e-06 (0 bad)
+FAIL  numeric prefill-300 d64 full bhsd                m16n64/split3          sigma 2  rms 2^-1.08  max err/bound 20240.971  violations 18399  nan 0  lse max err 5.53e-06 (0 bad)
+PASS  nan-key prefill-300 d64 full bhsd                auto/1-pass            wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                auto/auto-split        wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                auto/split3            wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                m64n64/1-pass          wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                m64n64/auto-split      wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                m64n64/split3          wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                m128n64/1-pass         wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                m128n64/auto-split     wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                m128n64/split3         wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                m16n64/1-pass          wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                m16n64/auto-split      wrong elements 0
+PASS  nan-key prefill-300 d64 full bhsd                m16n64/split3          wrong elements 0
+FAIL  lookup  prefill-300 d64 causal bshd              auto/1-pass            mismatches 8510 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              auto/auto-split        mismatches 6943 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              auto/split3            mismatches 6048 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              m64n64/1-pass          mismatches 8510 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              m64n64/auto-split      mismatches 6943 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              m64n64/split3          mismatches 6048 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              m128n64/1-pass         mismatches 8510 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              m128n64/auto-split     mismatches 6943 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              m128n64/split3         mismatches 6048 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              m16n64/1-pass          mismatches 8510 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              m16n64/auto-split      mismatches 8510 (first 4224), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d64 causal bshd              m16n64/split3          mismatches 6048 (first 4224), lse 0, stray 0, status success
+PASS  uniform prefill-300 d64 causal bshd              auto/1-pass            mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              auto/split3            mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              m64n64/1-pass          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              m64n64/auto-split      mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              m128n64/auto-split     mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              m128n64/split3         mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              m16n64/1-pass          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              m16n64/auto-split      mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d64 causal bshd              m16n64/split3          mismatches 0 (first -1), lse 0, status success
+FAIL  numeric prefill-300 d64 causal bshd              auto/1-pass            sigma 1  rms 2^-2.52  max err/bound 1235.259  violations 8707  nan 0  lse max err 1.11e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              auto/auto-split        sigma 1  rms 2^-2.79  max err/bound 1026.755  violations 8303  nan 0  lse max err 8.89e-07 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              auto/split3            sigma 1  rms 2^-3.06  max err/bound 608.625  violations 8249  nan 0  lse max err 8.63e-07 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m64n64/1-pass          sigma 1  rms 2^-2.52  max err/bound 1235.259  violations 8707  nan 0  lse max err 1.11e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m64n64/auto-split      sigma 1  rms 2^-2.79  max err/bound 1026.755  violations 8303  nan 0  lse max err 8.89e-07 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m64n64/split3          sigma 1  rms 2^-3.06  max err/bound 608.625  violations 8249  nan 0  lse max err 8.63e-07 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m128n64/1-pass         sigma 1  rms 2^-2.52  max err/bound 1235.259  violations 8707  nan 0  lse max err 1.11e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m128n64/auto-split     sigma 1  rms 2^-2.79  max err/bound 1026.755  violations 8303  nan 0  lse max err 8.89e-07 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m128n64/split3         sigma 1  rms 2^-3.06  max err/bound 608.625  violations 8249  nan 0  lse max err 8.63e-07 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m16n64/1-pass          sigma 1  rms 2^-2.22  max err/bound 1285.936  violations 13285  nan 0  lse max err 9.83e-07 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m16n64/auto-split      sigma 1  rms 2^-2.22  max err/bound 1285.936  violations 13285  nan 0  lse max err 9.83e-07 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m16n64/split3          sigma 1  rms 2^-2.63  max err/bound 1285.936  violations 13107  nan 0  lse max err 8.63e-07 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              auto/1-pass            sigma 2  rms 2^-0.93  max err/bound 25913.453  violations 9007  nan 0  lse max err 5.58e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              auto/auto-split        sigma 2  rms 2^-1.22  max err/bound 24393.844  violations 8598  nan 0  lse max err 4.85e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              auto/split3            sigma 2  rms 2^-1.48  max err/bound 21809.775  violations 8628  nan 0  lse max err 4.85e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m64n64/1-pass          sigma 2  rms 2^-0.93  max err/bound 25913.453  violations 9007  nan 0  lse max err 5.58e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m64n64/auto-split      sigma 2  rms 2^-1.22  max err/bound 24393.844  violations 8598  nan 0  lse max err 4.85e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m64n64/split3          sigma 2  rms 2^-1.48  max err/bound 21809.775  violations 8628  nan 0  lse max err 4.85e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m128n64/1-pass         sigma 2  rms 2^-0.93  max err/bound 25913.453  violations 9007  nan 0  lse max err 5.58e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m128n64/auto-split     sigma 2  rms 2^-1.22  max err/bound 24393.844  violations 8598  nan 0  lse max err 4.85e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m128n64/split3         sigma 2  rms 2^-1.48  max err/bound 21809.775  violations 8628  nan 0  lse max err 4.85e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m16n64/1-pass          sigma 2  rms 2^-0.82  max err/bound 65414.438  violations 13237  nan 0  lse max err 5.58e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m16n64/auto-split      sigma 2  rms 2^-0.82  max err/bound 65414.438  violations 13237  nan 0  lse max err 5.58e-06 (0 bad)
+FAIL  numeric prefill-300 d64 causal bshd              m16n64/split3          sigma 2  rms 2^-1.37  max err/bound 20311.045  violations 12791  nan 0  lse max err 5.58e-06 (0 bad)
+PASS  nan-key prefill-300 d64 causal bshd              auto/1-pass            wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              auto/auto-split        wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              auto/split3            wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              m64n64/1-pass          wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              m64n64/auto-split      wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              m64n64/split3          wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              m128n64/1-pass         wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              m128n64/auto-split     wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              m128n64/split3         wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              m16n64/1-pass          wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              m16n64/auto-split      wrong elements 0
+PASS  nan-key prefill-300 d64 causal bshd              m16n64/split3          wrong elements 0
+FAIL  lookup  prefill-300 d128 full padded             auto/1-pass            mismatches 30528 (first 128), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             auto/auto-split        mismatches 21950 (first 128), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             auto/split3            mismatches 17600 (first 384), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             m64n64/1-pass          mismatches 30528 (first 128), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             m64n64/auto-split      mismatches 21950 (first 128), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             m64n64/split3          mismatches 17600 (first 384), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             m128n64/1-pass         mismatches 30528 (first 128), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             m128n64/auto-split     mismatches 21950 (first 128), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             m128n64/split3         mismatches 17600 (first 384), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             m16n64/1-pass          mismatches 30528 (first 128), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             m16n64/auto-split      mismatches 30528 (first 128), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 full padded             m16n64/split3          mismatches 17600 (first 384), lse 0, stray 0, status success
+PASS  uniform prefill-300 d128 full padded             auto/1-pass            mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             auto/split3            mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             m64n64/1-pass          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             m64n64/auto-split      mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             m128n64/auto-split     mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             m128n64/split3         mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             m16n64/1-pass          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             m16n64/auto-split      mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 full padded             m16n64/split3          mismatches 0 (first -1), lse 0, status success
+FAIL  numeric prefill-300 d128 full padded             auto/1-pass            sigma 1  rms 2^-1.06  max err/bound 1125.739  violations 28199  nan 0  lse max err 1.34e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             auto/auto-split        sigma 1  rms 2^-1.38  max err/bound 1125.739  violations 28789  nan 0  lse max err 9.90e-07 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             auto/split3            sigma 1  rms 2^-1.83  max err/bound 519.253  violations 26834  nan 0  lse max err 9.64e-07 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m64n64/1-pass          sigma 1  rms 2^-1.06  max err/bound 1125.739  violations 28199  nan 0  lse max err 1.34e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m64n64/auto-split      sigma 1  rms 2^-1.38  max err/bound 1125.739  violations 28789  nan 0  lse max err 9.90e-07 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m64n64/split3          sigma 1  rms 2^-1.83  max err/bound 519.253  violations 26834  nan 0  lse max err 9.64e-07 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m128n64/1-pass         sigma 1  rms 2^-1.06  max err/bound 1125.739  violations 28199  nan 0  lse max err 1.34e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m128n64/auto-split     sigma 1  rms 2^-1.38  max err/bound 1125.739  violations 28789  nan 0  lse max err 9.90e-07 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m128n64/split3         sigma 1  rms 2^-1.83  max err/bound 519.253  violations 26834  nan 0  lse max err 9.64e-07 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m16n64/1-pass          sigma 1  rms 2^-0.89  max err/bound 786.212  violations 37609  nan 0  lse max err 1.22e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m16n64/auto-split      sigma 1  rms 2^-0.89  max err/bound 786.212  violations 37609  nan 0  lse max err 1.22e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m16n64/split3          sigma 1  rms 2^-1.61  max err/bound 468.660  violations 36952  nan 0  lse max err 9.90e-07 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             auto/1-pass            sigma 2  rms 2^-0.29  max err/bound 77226.078  violations 29317  nan 0  lse max err 9.35e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             auto/auto-split        sigma 2  rms 2^-0.70  max err/bound 35784.070  violations 29799  nan 0  lse max err 8.86e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             auto/split3            sigma 2  rms 2^-1.08  max err/bound 19081.203  violations 27659  nan 0  lse max err 7.60e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m64n64/1-pass          sigma 2  rms 2^-0.29  max err/bound 77226.078  violations 29317  nan 0  lse max err 9.35e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m64n64/auto-split      sigma 2  rms 2^-0.70  max err/bound 35784.070  violations 29799  nan 0  lse max err 8.86e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m64n64/split3          sigma 2  rms 2^-1.08  max err/bound 19081.203  violations 27659  nan 0  lse max err 7.60e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m128n64/1-pass         sigma 2  rms 2^-0.29  max err/bound 77226.078  violations 29317  nan 0  lse max err 9.35e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m128n64/auto-split     sigma 2  rms 2^-0.70  max err/bound 35784.070  violations 29799  nan 0  lse max err 8.86e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m128n64/split3         sigma 2  rms 2^-1.08  max err/bound 19081.203  violations 27659  nan 0  lse max err 7.60e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m16n64/1-pass          sigma 2  rms 2^-0.23  max err/bound 76863.062  violations 37800  nan 0  lse max err 9.35e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m16n64/auto-split      sigma 2  rms 2^-0.23  max err/bound 76863.062  violations 37800  nan 0  lse max err 9.35e-06 (0 bad)
+FAIL  numeric prefill-300 d128 full padded             m16n64/split3          sigma 2  rms 2^-1.02  max err/bound 17795.387  violations 35998  nan 0  lse max err 6.95e-06 (0 bad)
+PASS  nan-key prefill-300 d128 full padded             auto/1-pass            wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             auto/auto-split        wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             auto/split3            wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             m64n64/1-pass          wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             m64n64/auto-split      wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             m64n64/split3          wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             m128n64/1-pass         wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             m128n64/auto-split     wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             m128n64/split3         wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             m16n64/1-pass          wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             m16n64/auto-split      wrong elements 0
+PASS  nan-key prefill-300 d128 full padded             m16n64/split3          wrong elements 0
+FAIL  lookup  prefill-300 d128 causal bcast            auto/1-pass            mismatches 17020 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            auto/auto-split        mismatches 13884 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            auto/split3            mismatches 12094 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            m64n64/1-pass          mismatches 17020 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            m64n64/auto-split      mismatches 13884 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            m64n64/split3          mismatches 12094 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            m128n64/1-pass         mismatches 17020 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            m128n64/auto-split     mismatches 13884 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            m128n64/split3         mismatches 12094 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            m16n64/1-pass          mismatches 17020 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            m16n64/auto-split      mismatches 17020 (first 8448), lse 0, stray 0, status success
+FAIL  lookup  prefill-300 d128 causal bcast            m16n64/split3          mismatches 12094 (first 8448), lse 0, stray 0, status success
+PASS  uniform prefill-300 d128 causal bcast            auto/1-pass            mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            auto/split3            mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            m64n64/1-pass          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            m64n64/auto-split      mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            m128n64/auto-split     mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            m128n64/split3         mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            m16n64/1-pass          mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            m16n64/auto-split      mismatches 0 (first -1), lse 0, status success
+PASS  uniform prefill-300 d128 causal bcast            m16n64/split3          mismatches 0 (first -1), lse 0, status success
+FAIL  numeric prefill-300 d128 causal bcast            auto/1-pass            sigma 1  rms 2^-2.25  max err/bound 1392.012  violations 16202  nan 0  lse max err 1.36e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            auto/auto-split        sigma 1  rms 2^-2.43  max err/bound 1392.012  violations 15800  nan 0  lse max err 1.18e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            auto/split3            sigma 1  rms 2^-2.69  max err/bound 876.749  violations 15665  nan 0  lse max err 1.18e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m64n64/1-pass          sigma 1  rms 2^-2.25  max err/bound 1392.012  violations 16202  nan 0  lse max err 1.36e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m64n64/auto-split      sigma 1  rms 2^-2.43  max err/bound 1392.012  violations 15800  nan 0  lse max err 1.18e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m64n64/split3          sigma 1  rms 2^-2.69  max err/bound 876.749  violations 15665  nan 0  lse max err 1.18e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m128n64/1-pass         sigma 1  rms 2^-2.25  max err/bound 1392.012  violations 16202  nan 0  lse max err 1.36e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m128n64/auto-split     sigma 1  rms 2^-2.43  max err/bound 1392.012  violations 15800  nan 0  lse max err 1.18e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m128n64/split3         sigma 1  rms 2^-2.69  max err/bound 876.749  violations 15665  nan 0  lse max err 1.18e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m16n64/1-pass          sigma 1  rms 2^-2.16  max err/bound 990.898  violations 26981  nan 0  lse max err 1.18e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m16n64/auto-split      sigma 1  rms 2^-2.16  max err/bound 990.898  violations 26981  nan 0  lse max err 1.18e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m16n64/split3          sigma 1  rms 2^-2.55  max err/bound 762.322  violations 26312  nan 0  lse max err 1.18e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            auto/1-pass            sigma 2  rms 2^-0.92  max err/bound 42118.590  violations 16790  nan 0  lse max err 9.04e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            auto/auto-split        sigma 2  rms 2^-1.09  max err/bound 42118.590  violations 16447  nan 0  lse max err 8.02e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            auto/split3            sigma 2  rms 2^-1.35  max err/bound 29718.426  violations 16099  nan 0  lse max err 8.02e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m64n64/1-pass          sigma 2  rms 2^-0.92  max err/bound 42118.590  violations 16790  nan 0  lse max err 9.04e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m64n64/auto-split      sigma 2  rms 2^-1.09  max err/bound 42118.590  violations 16447  nan 0  lse max err 8.02e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m64n64/split3          sigma 2  rms 2^-1.35  max err/bound 29718.426  violations 16099  nan 0  lse max err 8.02e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m128n64/1-pass         sigma 2  rms 2^-0.92  max err/bound 42118.590  violations 16790  nan 0  lse max err 9.04e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m128n64/auto-split     sigma 2  rms 2^-1.09  max err/bound 42118.590  violations 16447  nan 0  lse max err 8.02e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m128n64/split3         sigma 2  rms 2^-1.35  max err/bound 29718.426  violations 16099  nan 0  lse max err 8.02e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m16n64/1-pass          sigma 2  rms 2^-0.88  max err/bound 29992.648  violations 26482  nan 0  lse max err 9.04e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m16n64/auto-split      sigma 2  rms 2^-0.88  max err/bound 29992.648  violations 26482  nan 0  lse max err 9.04e-06 (0 bad)
+FAIL  numeric prefill-300 d128 causal bcast            m16n64/split3          sigma 2  rms 2^-1.32  max err/bound 41403.027  violations 25238  nan 0  lse max err 8.02e-06 (0 bad)
+PASS  nan-key prefill-300 d128 causal bcast            auto/1-pass            wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            auto/auto-split        wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            auto/split3            wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            m64n64/1-pass          wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            m64n64/auto-split      wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            m64n64/split3          wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            m128n64/1-pass         wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            m128n64/auto-split     wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            m128n64/split3         wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            m16n64/1-pass          wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            m16n64/auto-split      wrong elements 0
+PASS  nan-key prefill-300 d128 causal bcast            m16n64/split3          wrong elements 0
+240 checks, 144 failed

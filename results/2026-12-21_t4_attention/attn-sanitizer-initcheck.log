@@ -1,0 +1,441 @@
+========= COMPUTE-SANITIZER
+device: Tesla T4 (sm_75)
+PASS  seq_k = 0 gives O = 0 and lse = -inf (auto)
+PASS  seq_k = 0 gives O = 0 and lse = -inf (m64n64)
+PASS  seq_k = 0 gives O = 0 and lse = -inf (m128n64)
+PASS  seq_k = 0 gives O = 0 and lse = -inf (m16n64)
+PASS  empty problem (batch = 0) succeeds
+PASS  empty problem (heads_q = 0) succeeds
+PASS  empty problem (seq_q = 0) succeeds
+PASS  rejects head_dim 96                              -> invalid value (want invalid value), output untouched: yes
+PASS  rejects negative seq_k                           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects heads_q not a multiple of heads_kv       -> invalid value (want invalid value), output untouched: yes
+PASS  rejects heads_kv 0                               -> invalid value (want invalid value), output untouched: yes
+PASS  rejects scale 0                                  -> invalid value (want invalid value), output untouched: yes
+PASS  rejects scale NaN                                -> invalid value (want invalid value), output untouched: yes
+PASS  rejects scale negative                           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects seq_q above 2^31 - 257                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects rows (seq_q * group) overflow int        -> invalid value (want invalid value), output untouched: yes
+PASS  rejects q null                                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects k null                                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects o null                                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects q misaligned (8 bytes)                   -> invalid value (want invalid value), output untouched: yes
+PASS  rejects row stride not a multiple of 8           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects negative stride                          -> invalid value (want invalid value), output untouched: yes
+PASS  rejects stride overflow                          -> invalid value (want invalid value), output untouched: yes
+PASS  rejects output rows overlap each other           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects output heads overlap (stride 0)          -> invalid value (want invalid value), output untouched: yes
+PASS  rejects o overlaps q                             -> output overlaps an input (want output overlaps an input), output untouched: yes
+PASS  rejects o is k                                   -> output overlaps an input (want output overlaps an input), output untouched: yes
+PASS  rejects lse overlaps o                           -> output overlaps an input (want output overlaps an input), output untouched: yes
+PASS  rejects lse misaligned                           -> invalid value (want invalid value), output untouched: yes
+PASS  rejects q in host memory                         -> pointer is not device memory of the current device (want pointer is not device memory of the current device), output untouched: yes
+PASS  rejects k extends past its allocation            -> pointer is not device memory of the current device (want pointer is not device memory of the current device), output untouched: yes
+PASS  rejects unknown algo                             -> invalid value (want invalid value), output untouched: yes
+PASS  rejects negative num_splits                      -> invalid value (want invalid value), output untouched: yes
+PASS  rejects explicit split without workspace         -> invalid value (want invalid value), output untouched: yes
+PASS  rejects workspace overlaps the output            -> output overlaps an input (want output overlaps an input), output untouched: yes
+PASS  base case of the validation tests succeeds
+PASS  two-split call with its workspace succeeds (528 bytes)
+PASS  lookup  single d64 full bhsd                     auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d64 full bhsd                     m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d64 full bhsd                     m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d64 full bhsd                     m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform single d64 full bhsd                     auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d64 full bhsd                     m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d64 full bhsd                     m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d64 full bhsd                     m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric single d64 full bhsd                     auto/auto-split        sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 1.45e-07 (0 bad)
+PASS  numeric single d64 full bhsd                     m64n64/split3          sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 1.45e-07 (0 bad)
+PASS  numeric single d64 full bhsd                     m128n64/1-pass         sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 1.45e-07 (0 bad)
+PASS  numeric single d64 full bhsd                     m16n64/split2          sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 1.45e-07 (0 bad)
+PASS  numeric single d64 full bhsd                     auto/auto-split        sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 5.81e-07 (0 bad)
+PASS  numeric single d64 full bhsd                     m64n64/split3          sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 5.81e-07 (0 bad)
+PASS  numeric single d64 full bhsd                     m128n64/1-pass         sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 5.81e-07 (0 bad)
+PASS  numeric single d64 full bhsd                     m16n64/split2          sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 5.81e-07 (0 bad)
+PASS  nan-key single d64 full bhsd                     auto/auto-split        wrong elements 0
+PASS  nan-key single d64 full bhsd                     m64n64/split3          wrong elements 0
+PASS  nan-key single d64 full bhsd                     m128n64/1-pass         wrong elements 0
+PASS  nan-key single d64 full bhsd                     m16n64/split2          wrong elements 0
+PASS  lookup  single d64 causal bshd                   auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d64 causal bshd                   m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d64 causal bshd                   m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d64 causal bshd                   m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform single d64 causal bshd                   auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d64 causal bshd                   m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d64 causal bshd                   m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d64 causal bshd                   m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric single d64 causal bshd                   auto/auto-split        sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 1.45e-07 (0 bad)
+PASS  numeric single d64 causal bshd                   m64n64/split3          sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 1.45e-07 (0 bad)
+PASS  numeric single d64 causal bshd                   m128n64/1-pass         sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 1.45e-07 (0 bad)
+PASS  numeric single d64 causal bshd                   m16n64/split2          sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 1.45e-07 (0 bad)
+PASS  numeric single d64 causal bshd                   auto/auto-split        sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 5.81e-07 (0 bad)
+PASS  numeric single d64 causal bshd                   m64n64/split3          sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 5.81e-07 (0 bad)
+PASS  numeric single d64 causal bshd                   m128n64/1-pass         sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 5.81e-07 (0 bad)
+PASS  numeric single d64 causal bshd                   m16n64/split2          sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 5.81e-07 (0 bad)
+PASS  nan-key single d64 causal bshd                   auto/auto-split        wrong elements 0
+PASS  nan-key single d64 causal bshd                   m64n64/split3          wrong elements 0
+PASS  nan-key single d64 causal bshd                   m128n64/1-pass         wrong elements 0
+PASS  nan-key single d64 causal bshd                   m16n64/split2          wrong elements 0
+PASS  lookup  single d128 full padded                  auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d128 full padded                  m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d128 full padded                  m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d128 full padded                  m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform single d128 full padded                  auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d128 full padded                  m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d128 full padded                  m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d128 full padded                  m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric single d128 full padded                  auto/auto-split        sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 4.08e-07 (0 bad)
+PASS  numeric single d128 full padded                  m64n64/split3          sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 4.08e-07 (0 bad)
+PASS  numeric single d128 full padded                  m128n64/1-pass         sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 4.08e-07 (0 bad)
+PASS  numeric single d128 full padded                  m16n64/split2          sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 4.08e-07 (0 bad)
+PASS  numeric single d128 full padded                  auto/auto-split        sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 2.11e-06 (0 bad)
+PASS  numeric single d128 full padded                  m64n64/split3          sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 2.11e-06 (0 bad)
+PASS  numeric single d128 full padded                  m128n64/1-pass         sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 2.11e-06 (0 bad)
+PASS  numeric single d128 full padded                  m16n64/split2          sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 2.11e-06 (0 bad)
+PASS  nan-key single d128 full padded                  auto/auto-split        wrong elements 0
+PASS  nan-key single d128 full padded                  m64n64/split3          wrong elements 0
+PASS  nan-key single d128 full padded                  m128n64/1-pass         wrong elements 0
+PASS  nan-key single d128 full padded                  m16n64/split2          wrong elements 0
+PASS  lookup  single d128 causal bcast                 auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d128 causal bcast                 m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d128 causal bcast                 m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  single d128 causal bcast                 m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform single d128 causal bcast                 auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d128 causal bcast                 m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d128 causal bcast                 m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform single d128 causal bcast                 m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric single d128 causal bcast                 auto/auto-split        sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 4.08e-07 (0 bad)
+PASS  numeric single d128 causal bcast                 m64n64/split3          sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 4.08e-07 (0 bad)
+PASS  numeric single d128 causal bcast                 m128n64/1-pass         sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 4.08e-07 (0 bad)
+PASS  numeric single d128 causal bcast                 m16n64/split2          sigma 1  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 4.08e-07 (0 bad)
+PASS  numeric single d128 causal bcast                 auto/auto-split        sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 2.11e-06 (0 bad)
+PASS  numeric single d128 causal bcast                 m64n64/split3          sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 2.11e-06 (0 bad)
+PASS  numeric single d128 causal bcast                 m128n64/1-pass         sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 2.11e-06 (0 bad)
+PASS  numeric single d128 causal bcast                 m16n64/split2          sigma 2  rms 2^-99.66  max err/bound 0.000  violations 0  nan 0  lse max err 2.11e-06 (0 bad)
+PASS  nan-key single d128 causal bcast                 auto/auto-split        wrong elements 0
+PASS  nan-key single d128 causal bcast                 m64n64/split3          wrong elements 0
+PASS  nan-key single d128 causal bcast                 m128n64/1-pass         wrong elements 0
+PASS  nan-key single d128 causal bcast                 m16n64/split2          wrong elements 0
+PASS  lookup  decode-gqa d64 full bhsd                 auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d64 full bhsd                 m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d64 full bhsd                 m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d64 full bhsd                 m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform decode-gqa d64 full bhsd                 auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d64 full bhsd                 m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d64 full bhsd                 m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d64 full bhsd                 m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric decode-gqa d64 full bhsd                 auto/auto-split        sigma 1  rms 2^-11.98  max err/bound 0.053  violations 0  nan 0  lse max err 8.35e-07 (0 bad)
+PASS  numeric decode-gqa d64 full bhsd                 m64n64/split3          sigma 1  rms 2^-11.89  max err/bound 0.082  violations 0  nan 0  lse max err 8.35e-07 (0 bad)
+PASS  numeric decode-gqa d64 full bhsd                 m128n64/1-pass         sigma 1  rms 2^-11.83  max err/bound 0.082  violations 0  nan 0  lse max err 1.38e-06 (0 bad)
+PASS  numeric decode-gqa d64 full bhsd                 m16n64/split2          sigma 1  rms 2^-11.92  max err/bound 0.082  violations 0  nan 0  lse max err 8.35e-07 (0 bad)
+PASS  numeric decode-gqa d64 full bhsd                 auto/auto-split        sigma 2  rms 2^-12.28  max err/bound 0.159  violations 0  nan 0  lse max err 3.48e-06 (0 bad)
+PASS  numeric decode-gqa d64 full bhsd                 m64n64/split3          sigma 2  rms 2^-12.23  max err/bound 0.184  violations 0  nan 0  lse max err 5.10e-06 (0 bad)
+PASS  numeric decode-gqa d64 full bhsd                 m128n64/1-pass         sigma 2  rms 2^-12.21  max err/bound 0.205  violations 0  nan 0  lse max err 8.02e-06 (0 bad)
+PASS  numeric decode-gqa d64 full bhsd                 m16n64/split2          sigma 2  rms 2^-12.26  max err/bound 0.184  violations 0  nan 0  lse max err 3.39e-06 (0 bad)
+PASS  nan-key decode-gqa d64 full bhsd                 auto/auto-split        wrong elements 0
+PASS  nan-key decode-gqa d64 full bhsd                 m64n64/split3          wrong elements 0
+PASS  nan-key decode-gqa d64 full bhsd                 m128n64/1-pass         wrong elements 0
+PASS  nan-key decode-gqa d64 full bhsd                 m16n64/split2          wrong elements 0
+PASS  lookup  decode-gqa d64 causal bshd               auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d64 causal bshd               m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d64 causal bshd               m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d64 causal bshd               m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform decode-gqa d64 causal bshd               auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d64 causal bshd               m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d64 causal bshd               m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d64 causal bshd               m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric decode-gqa d64 causal bshd               auto/auto-split        sigma 1  rms 2^-11.98  max err/bound 0.053  violations 0  nan 0  lse max err 8.35e-07 (0 bad)
+PASS  numeric decode-gqa d64 causal bshd               m64n64/split3          sigma 1  rms 2^-11.89  max err/bound 0.082  violations 0  nan 0  lse max err 8.35e-07 (0 bad)
+PASS  numeric decode-gqa d64 causal bshd               m128n64/1-pass         sigma 1  rms 2^-11.83  max err/bound 0.082  violations 0  nan 0  lse max err 1.38e-06 (0 bad)
+PASS  numeric decode-gqa d64 causal bshd               m16n64/split2          sigma 1  rms 2^-11.92  max err/bound 0.082  violations 0  nan 0  lse max err 8.35e-07 (0 bad)
+PASS  numeric decode-gqa d64 causal bshd               auto/auto-split        sigma 2  rms 2^-12.28  max err/bound 0.159  violations 0  nan 0  lse max err 3.48e-06 (0 bad)
+PASS  numeric decode-gqa d64 causal bshd               m64n64/split3          sigma 2  rms 2^-12.23  max err/bound 0.184  violations 0  nan 0  lse max err 5.10e-06 (0 bad)
+PASS  numeric decode-gqa d64 causal bshd               m128n64/1-pass         sigma 2  rms 2^-12.21  max err/bound 0.205  violations 0  nan 0  lse max err 8.02e-06 (0 bad)
+PASS  numeric decode-gqa d64 causal bshd               m16n64/split2          sigma 2  rms 2^-12.26  max err/bound 0.184  violations 0  nan 0  lse max err 3.39e-06 (0 bad)
+PASS  nan-key decode-gqa d64 causal bshd               auto/auto-split        wrong elements 0
+PASS  nan-key decode-gqa d64 causal bshd               m64n64/split3          wrong elements 0
+PASS  nan-key decode-gqa d64 causal bshd               m128n64/1-pass         wrong elements 0
+PASS  nan-key decode-gqa d64 causal bshd               m16n64/split2          wrong elements 0
+PASS  lookup  decode-gqa d128 full padded              auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d128 full padded              m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d128 full padded              m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d128 full padded              m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform decode-gqa d128 full padded              auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d128 full padded              m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d128 full padded              m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d128 full padded              m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric decode-gqa d128 full padded              auto/auto-split        sigma 1  rms 2^-11.89  max err/bound 0.056  violations 0  nan 0  lse max err 8.78e-07 (0 bad)
+PASS  numeric decode-gqa d128 full padded              m64n64/split3          sigma 1  rms 2^-11.81  max err/bound 0.055  violations 0  nan 0  lse max err 8.60e-07 (0 bad)
+PASS  numeric decode-gqa d128 full padded              m128n64/1-pass         sigma 1  rms 2^-11.75  max err/bound 0.061  violations 0  nan 0  lse max err 1.34e-06 (0 bad)
+PASS  numeric decode-gqa d128 full padded              m16n64/split2          sigma 1  rms 2^-11.85  max err/bound 0.061  violations 0  nan 0  lse max err 8.60e-07 (0 bad)
+PASS  numeric decode-gqa d128 full padded              auto/auto-split        sigma 2  rms 2^-12.25  max err/bound 0.105  violations 0  nan 0  lse max err 6.41e-06 (0 bad)
+PASS  numeric decode-gqa d128 full padded              m64n64/split3          sigma 2  rms 2^-12.20  max err/bound 0.127  violations 0  nan 0  lse max err 4.76e-06 (0 bad)
+PASS  numeric decode-gqa d128 full padded              m128n64/1-pass         sigma 2  rms 2^-12.17  max err/bound 0.127  violations 0  nan 0  lse max err 7.36e-06 (0 bad)
+PASS  numeric decode-gqa d128 full padded              m16n64/split2          sigma 2  rms 2^-12.24  max err/bound 0.105  violations 0  nan 0  lse max err 7.36e-06 (0 bad)
+PASS  nan-key decode-gqa d128 full padded              auto/auto-split        wrong elements 0
+PASS  nan-key decode-gqa d128 full padded              m64n64/split3          wrong elements 0
+PASS  nan-key decode-gqa d128 full padded              m128n64/1-pass         wrong elements 0
+PASS  nan-key decode-gqa d128 full padded              m16n64/split2          wrong elements 0
+PASS  lookup  decode-gqa d128 causal bcast             auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d128 causal bcast             m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d128 causal bcast             m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  decode-gqa d128 causal bcast             m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform decode-gqa d128 causal bcast             auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d128 causal bcast             m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d128 causal bcast             m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform decode-gqa d128 causal bcast             m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric decode-gqa d128 causal bcast             auto/auto-split        sigma 1  rms 2^-11.91  max err/bound 0.057  violations 0  nan 0  lse max err 9.13e-07 (0 bad)
+PASS  numeric decode-gqa d128 causal bcast             m64n64/split3          sigma 1  rms 2^-11.86  max err/bound 0.063  violations 0  nan 0  lse max err 4.06e-07 (0 bad)
+PASS  numeric decode-gqa d128 causal bcast             m128n64/1-pass         sigma 1  rms 2^-11.80  max err/bound 0.061  violations 0  nan 0  lse max err 8.78e-07 (0 bad)
+PASS  numeric decode-gqa d128 causal bcast             m16n64/split2          sigma 1  rms 2^-11.92  max err/bound 0.050  violations 0  nan 0  lse max err 4.06e-07 (0 bad)
+PASS  numeric decode-gqa d128 causal bcast             auto/auto-split        sigma 2  rms 2^-12.26  max err/bound 0.108  violations 0  nan 0  lse max err 6.41e-06 (0 bad)
+PASS  numeric decode-gqa d128 causal bcast             m64n64/split3          sigma 2  rms 2^-12.24  max err/bound 0.127  violations 0  nan 0  lse max err 4.89e-06 (0 bad)
+PASS  numeric decode-gqa d128 causal bcast             m128n64/1-pass         sigma 2  rms 2^-12.22  max err/bound 0.127  violations 0  nan 0  lse max err 7.36e-06 (0 bad)
+PASS  numeric decode-gqa d128 causal bcast             m16n64/split2          sigma 2  rms 2^-12.26  max err/bound 0.108  violations 0  nan 0  lse max err 7.36e-06 (0 bad)
+PASS  nan-key decode-gqa d128 causal bcast             auto/auto-split        wrong elements 0
+PASS  nan-key decode-gqa d128 causal bcast             m64n64/split3          wrong elements 0
+PASS  nan-key decode-gqa d128 causal bcast             m128n64/1-pass         wrong elements 0
+PASS  nan-key decode-gqa d128 causal bcast             m16n64/split2          wrong elements 0
+PASS  lookup  small-mixed d64 full bhsd                auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d64 full bhsd                m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d64 full bhsd                m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d64 full bhsd                m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform small-mixed d64 full bhsd                auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d64 full bhsd                m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d64 full bhsd                m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d64 full bhsd                m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric small-mixed d64 full bhsd                auto/auto-split        sigma 1  rms 2^-11.87  max err/bound 0.244  violations 0  nan 0  lse max err 8.73e-07 (0 bad)
+PASS  numeric small-mixed d64 full bhsd                m64n64/split3          sigma 1  rms 2^-11.87  max err/bound 0.244  violations 0  nan 0  lse max err 8.73e-07 (0 bad)
+PASS  numeric small-mixed d64 full bhsd                m128n64/1-pass         sigma 1  rms 2^-11.84  max err/bound 0.208  violations 0  nan 0  lse max err 1.16e-06 (0 bad)
+PASS  numeric small-mixed d64 full bhsd                m16n64/split2          sigma 1  rms 2^-11.96  max err/bound 0.186  violations 0  nan 0  lse max err 8.73e-07 (0 bad)
+PASS  numeric small-mixed d64 full bhsd                auto/auto-split        sigma 2  rms 2^-12.19  max err/bound 0.295  violations 0  nan 0  lse max err 4.41e-06 (0 bad)
+PASS  numeric small-mixed d64 full bhsd                m64n64/split3          sigma 2  rms 2^-12.19  max err/bound 0.295  violations 0  nan 0  lse max err 4.41e-06 (0 bad)
+PASS  numeric small-mixed d64 full bhsd                m128n64/1-pass         sigma 2  rms 2^-12.17  max err/bound 0.295  violations 0  nan 0  lse max err 5.20e-06 (0 bad)
+PASS  numeric small-mixed d64 full bhsd                m16n64/split2          sigma 2  rms 2^-12.22  max err/bound 0.295  violations 0  nan 0  lse max err 4.41e-06 (0 bad)
+PASS  nan-key small-mixed d64 full bhsd                auto/auto-split        wrong elements 0
+PASS  nan-key small-mixed d64 full bhsd                m64n64/split3          wrong elements 0
+PASS  nan-key small-mixed d64 full bhsd                m128n64/1-pass         wrong elements 0
+PASS  nan-key small-mixed d64 full bhsd                m16n64/split2          wrong elements 0
+PASS  lookup  small-mixed d64 causal bshd              auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d64 causal bshd              m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d64 causal bshd              m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d64 causal bshd              m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform small-mixed d64 causal bshd              auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d64 causal bshd              m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d64 causal bshd              m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d64 causal bshd              m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric small-mixed d64 causal bshd              auto/auto-split        sigma 1  rms 2^-11.88  max err/bound 0.188  violations 0  nan 0  lse max err 8.53e-07 (0 bad)
+PASS  numeric small-mixed d64 causal bshd              m64n64/split3          sigma 1  rms 2^-11.88  max err/bound 0.188  violations 0  nan 0  lse max err 8.53e-07 (0 bad)
+PASS  numeric small-mixed d64 causal bshd              m128n64/1-pass         sigma 1  rms 2^-11.86  max err/bound 0.221  violations 0  nan 0  lse max err 1.25e-06 (0 bad)
+PASS  numeric small-mixed d64 causal bshd              m16n64/split2          sigma 1  rms 2^-11.97  max err/bound 0.221  violations 0  nan 0  lse max err 8.53e-07 (0 bad)
+PASS  numeric small-mixed d64 causal bshd              auto/auto-split        sigma 2  rms 2^-12.21  max err/bound 0.281  violations 0  nan 0  lse max err 4.30e-06 (0 bad)
+PASS  numeric small-mixed d64 causal bshd              m64n64/split3          sigma 2  rms 2^-12.21  max err/bound 0.281  violations 0  nan 0  lse max err 4.30e-06 (0 bad)
+PASS  numeric small-mixed d64 causal bshd              m128n64/1-pass         sigma 2  rms 2^-12.20  max err/bound 0.281  violations 0  nan 0  lse max err 5.85e-06 (0 bad)
+PASS  numeric small-mixed d64 causal bshd              m16n64/split2          sigma 2  rms 2^-12.25  max err/bound 0.242  violations 0  nan 0  lse max err 4.30e-06 (0 bad)
+PASS  nan-key small-mixed d64 causal bshd              auto/auto-split        wrong elements 0
+PASS  nan-key small-mixed d64 causal bshd              m64n64/split3          wrong elements 0
+PASS  nan-key small-mixed d64 causal bshd              m128n64/1-pass         wrong elements 0
+PASS  nan-key small-mixed d64 causal bshd              m16n64/split2          wrong elements 0
+PASS  lookup  small-mixed d128 full padded             auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d128 full padded             m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d128 full padded             m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d128 full padded             m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform small-mixed d128 full padded             auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d128 full padded             m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d128 full padded             m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d128 full padded             m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric small-mixed d128 full padded             auto/auto-split        sigma 1  rms 2^-11.88  max err/bound 0.180  violations 0  nan 0  lse max err 9.02e-07 (0 bad)
+PASS  numeric small-mixed d128 full padded             m64n64/split3          sigma 1  rms 2^-11.88  max err/bound 0.180  violations 0  nan 0  lse max err 9.02e-07 (0 bad)
+PASS  numeric small-mixed d128 full padded             m128n64/1-pass         sigma 1  rms 2^-11.86  max err/bound 0.180  violations 0  nan 0  lse max err 1.16e-06 (0 bad)
+PASS  numeric small-mixed d128 full padded             m16n64/split2          sigma 1  rms 2^-11.98  max err/bound 0.164  violations 0  nan 0  lse max err 9.02e-07 (0 bad)
+PASS  numeric small-mixed d128 full padded             auto/auto-split        sigma 2  rms 2^-12.18  max err/bound 0.179  violations 0  nan 0  lse max err 6.56e-06 (0 bad)
+PASS  numeric small-mixed d128 full padded             m64n64/split3          sigma 2  rms 2^-12.18  max err/bound 0.179  violations 0  nan 0  lse max err 6.56e-06 (0 bad)
+PASS  numeric small-mixed d128 full padded             m128n64/1-pass         sigma 2  rms 2^-12.15  max err/bound 0.182  violations 0  nan 0  lse max err 8.47e-06 (0 bad)
+PASS  numeric small-mixed d128 full padded             m16n64/split2          sigma 2  rms 2^-12.21  max err/bound 0.179  violations 0  nan 0  lse max err 6.60e-06 (0 bad)
+PASS  nan-key small-mixed d128 full padded             auto/auto-split        wrong elements 0
+PASS  nan-key small-mixed d128 full padded             m64n64/split3          wrong elements 0
+PASS  nan-key small-mixed d128 full padded             m128n64/1-pass         wrong elements 0
+PASS  nan-key small-mixed d128 full padded             m16n64/split2          wrong elements 0
+PASS  lookup  small-mixed d128 causal bcast            auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d128 causal bcast            m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d128 causal bcast            m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  small-mixed d128 causal bcast            m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform small-mixed d128 causal bcast            auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d128 causal bcast            m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d128 causal bcast            m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform small-mixed d128 causal bcast            m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric small-mixed d128 causal bcast            auto/auto-split        sigma 1  rms 2^-11.86  max err/bound 0.154  violations 0  nan 0  lse max err 9.28e-07 (0 bad)
+PASS  numeric small-mixed d128 causal bcast            m64n64/split3          sigma 1  rms 2^-11.86  max err/bound 0.154  violations 0  nan 0  lse max err 9.28e-07 (0 bad)
+PASS  numeric small-mixed d128 causal bcast            m128n64/1-pass         sigma 1  rms 2^-11.83  max err/bound 0.202  violations 0  nan 0  lse max err 1.12e-06 (0 bad)
+PASS  numeric small-mixed d128 causal bcast            m16n64/split2          sigma 1  rms 2^-11.96  max err/bound 0.141  violations 0  nan 0  lse max err 8.84e-07 (0 bad)
+PASS  numeric small-mixed d128 causal bcast            auto/auto-split        sigma 2  rms 2^-12.20  max err/bound 0.181  violations 0  nan 0  lse max err 8.24e-06 (0 bad)
+PASS  numeric small-mixed d128 causal bcast            m64n64/split3          sigma 2  rms 2^-12.20  max err/bound 0.181  violations 0  nan 0  lse max err 8.24e-06 (0 bad)
+PASS  numeric small-mixed d128 causal bcast            m128n64/1-pass         sigma 2  rms 2^-12.17  max err/bound 0.189  violations 0  nan 0  lse max err 8.24e-06 (0 bad)
+PASS  numeric small-mixed d128 causal bcast            m16n64/split2          sigma 2  rms 2^-12.23  max err/bound 0.157  violations 0  nan 0  lse max err 8.24e-06 (0 bad)
+PASS  nan-key small-mixed d128 causal bcast            auto/auto-split        wrong elements 0
+PASS  nan-key small-mixed d128 causal bcast            m64n64/split3          wrong elements 0
+PASS  nan-key small-mixed d128 causal bcast            m128n64/1-pass         wrong elements 0
+PASS  nan-key small-mixed d128 causal bcast            m16n64/split2          wrong elements 0
+PASS  lookup  square-128 d64 full bhsd                 auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d64 full bhsd                 m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d64 full bhsd                 m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d64 full bhsd                 m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform square-128 d64 full bhsd                 auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d64 full bhsd                 m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d64 full bhsd                 m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d64 full bhsd                 m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric square-128 d64 full bhsd                 auto/auto-split        sigma 1  rms 2^-11.87  max err/bound 0.280  violations 0  nan 0  lse max err 8.47e-07 (0 bad)
+PASS  numeric square-128 d64 full bhsd                 m64n64/split3          sigma 1  rms 2^-11.89  max err/bound 0.280  violations 0  nan 0  lse max err 7.35e-07 (0 bad)
+PASS  numeric square-128 d64 full bhsd                 m128n64/1-pass         sigma 1  rms 2^-11.87  max err/bound 0.280  violations 0  nan 0  lse max err 8.47e-07 (0 bad)
+PASS  numeric square-128 d64 full bhsd                 m16n64/split2          sigma 1  rms 2^-12.00  max err/bound 0.239  violations 0  nan 0  lse max err 8.37e-07 (0 bad)
+PASS  numeric square-128 d64 full bhsd                 auto/auto-split        sigma 2  rms 2^-12.15  max err/bound 0.391  violations 0  nan 0  lse max err 4.91e-06 (0 bad)
+PASS  numeric square-128 d64 full bhsd                 m64n64/split3          sigma 2  rms 2^-12.17  max err/bound 0.391  violations 0  nan 0  lse max err 4.91e-06 (0 bad)
+PASS  numeric square-128 d64 full bhsd                 m128n64/1-pass         sigma 2  rms 2^-12.15  max err/bound 0.391  violations 0  nan 0  lse max err 4.91e-06 (0 bad)
+PASS  numeric square-128 d64 full bhsd                 m16n64/split2          sigma 2  rms 2^-12.20  max err/bound 0.391  violations 0  nan 0  lse max err 4.91e-06 (0 bad)
+PASS  nan-key square-128 d64 full bhsd                 auto/auto-split        wrong elements 0
+PASS  nan-key square-128 d64 full bhsd                 m64n64/split3          wrong elements 0
+PASS  nan-key square-128 d64 full bhsd                 m128n64/1-pass         wrong elements 0
+PASS  nan-key square-128 d64 full bhsd                 m16n64/split2          wrong elements 0
+PASS  lookup  square-128 d64 causal bshd               auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d64 causal bshd               m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d64 causal bshd               m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d64 causal bshd               m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform square-128 d64 causal bshd               auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d64 causal bshd               m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d64 causal bshd               m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d64 causal bshd               m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric square-128 d64 causal bshd               auto/auto-split        sigma 1  rms 2^-12.04  max err/bound 0.484  violations 0  nan 0  lse max err 8.12e-07 (0 bad)
+PASS  numeric square-128 d64 causal bshd               m64n64/split3          sigma 1  rms 2^-12.04  max err/bound 0.484  violations 0  nan 0  lse max err 7.20e-07 (0 bad)
+PASS  numeric square-128 d64 causal bshd               m128n64/1-pass         sigma 1  rms 2^-12.04  max err/bound 0.484  violations 0  nan 0  lse max err 8.12e-07 (0 bad)
+PASS  numeric square-128 d64 causal bshd               m16n64/split2          sigma 1  rms 2^-12.09  max err/bound 0.484  violations 0  nan 0  lse max err 7.20e-07 (0 bad)
+PASS  numeric square-128 d64 causal bshd               auto/auto-split        sigma 2  rms 2^-12.20  max err/bound 0.344  violations 0  nan 0  lse max err 4.38e-06 (0 bad)
+PASS  numeric square-128 d64 causal bshd               m64n64/split3          sigma 2  rms 2^-12.21  max err/bound 0.344  violations 0  nan 0  lse max err 4.38e-06 (0 bad)
+PASS  numeric square-128 d64 causal bshd               m128n64/1-pass         sigma 2  rms 2^-12.20  max err/bound 0.344  violations 0  nan 0  lse max err 4.38e-06 (0 bad)
+PASS  numeric square-128 d64 causal bshd               m16n64/split2          sigma 2  rms 2^-12.23  max err/bound 0.344  violations 0  nan 0  lse max err 4.38e-06 (0 bad)
+PASS  nan-key square-128 d64 causal bshd               auto/auto-split        wrong elements 0
+PASS  nan-key square-128 d64 causal bshd               m64n64/split3          wrong elements 0
+PASS  nan-key square-128 d64 causal bshd               m128n64/1-pass         wrong elements 0
+PASS  nan-key square-128 d64 causal bshd               m16n64/split2          wrong elements 0
+PASS  lookup  square-128 d128 full padded              auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d128 full padded              m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d128 full padded              m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d128 full padded              m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform square-128 d128 full padded              auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d128 full padded              m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d128 full padded              m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d128 full padded              m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric square-128 d128 full padded              auto/auto-split        sigma 1  rms 2^-11.87  max err/bound 0.214  violations 0  nan 0  lse max err 9.70e-07 (0 bad)
+PASS  numeric square-128 d128 full padded              m64n64/split3          sigma 1  rms 2^-11.89  max err/bound 0.182  violations 0  nan 0  lse max err 7.96e-07 (0 bad)
+PASS  numeric square-128 d128 full padded              m128n64/1-pass         sigma 1  rms 2^-11.87  max err/bound 0.214  violations 0  nan 0  lse max err 9.70e-07 (0 bad)
+PASS  numeric square-128 d128 full padded              m16n64/split2          sigma 1  rms 2^-11.99  max err/bound 0.178  violations 0  nan 0  lse max err 8.68e-07 (0 bad)
+PASS  numeric square-128 d128 full padded              auto/auto-split        sigma 2  rms 2^-12.17  max err/bound 0.197  violations 0  nan 0  lse max err 6.63e-06 (0 bad)
+PASS  numeric square-128 d128 full padded              m64n64/split3          sigma 2  rms 2^-12.19  max err/bound 0.177  violations 0  nan 0  lse max err 6.63e-06 (0 bad)
+PASS  numeric square-128 d128 full padded              m128n64/1-pass         sigma 2  rms 2^-12.17  max err/bound 0.197  violations 0  nan 0  lse max err 6.63e-06 (0 bad)
+PASS  numeric square-128 d128 full padded              m16n64/split2          sigma 2  rms 2^-12.22  max err/bound 0.177  violations 0  nan 0  lse max err 6.63e-06 (0 bad)
+PASS  nan-key square-128 d128 full padded              auto/auto-split        wrong elements 0
+PASS  nan-key square-128 d128 full padded              m64n64/split3          wrong elements 0
+PASS  nan-key square-128 d128 full padded              m128n64/1-pass         wrong elements 0
+PASS  nan-key square-128 d128 full padded              m16n64/split2          wrong elements 0
+PASS  lookup  square-128 d128 causal bcast             auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d128 causal bcast             m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d128 causal bcast             m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  square-128 d128 causal bcast             m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform square-128 d128 causal bcast             auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d128 causal bcast             m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d128 causal bcast             m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform square-128 d128 causal bcast             m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric square-128 d128 causal bcast             auto/auto-split        sigma 1  rms 2^-12.06  max err/bound 0.453  violations 0  nan 0  lse max err 1.18e-06 (0 bad)
+PASS  numeric square-128 d128 causal bcast             m64n64/split3          sigma 1  rms 2^-12.07  max err/bound 0.453  violations 0  nan 0  lse max err 1.18e-06 (0 bad)
+PASS  numeric square-128 d128 causal bcast             m128n64/1-pass         sigma 1  rms 2^-12.06  max err/bound 0.453  violations 0  nan 0  lse max err 1.18e-06 (0 bad)
+PASS  numeric square-128 d128 causal bcast             m16n64/split2          sigma 1  rms 2^-12.11  max err/bound 0.453  violations 0  nan 0  lse max err 1.18e-06 (0 bad)
+PASS  numeric square-128 d128 causal bcast             auto/auto-split        sigma 2  rms 2^-12.19  max err/bound 0.222  violations 0  nan 0  lse max err 7.21e-06 (0 bad)
+PASS  numeric square-128 d128 causal bcast             m64n64/split3          sigma 2  rms 2^-12.19  max err/bound 0.222  violations 0  nan 0  lse max err 7.21e-06 (0 bad)
+PASS  numeric square-128 d128 causal bcast             m128n64/1-pass         sigma 2  rms 2^-12.19  max err/bound 0.222  violations 0  nan 0  lse max err 7.21e-06 (0 bad)
+PASS  numeric square-128 d128 causal bcast             m16n64/split2          sigma 2  rms 2^-12.22  max err/bound 0.222  violations 0  nan 0  lse max err 7.21e-06 (0 bad)
+PASS  nan-key square-128 d128 causal bcast             auto/auto-split        wrong elements 0
+PASS  nan-key square-128 d128 causal bcast             m64n64/split3          wrong elements 0
+PASS  nan-key square-128 d128 causal bcast             m128n64/1-pass         wrong elements 0
+PASS  nan-key square-128 d128 causal bcast             m16n64/split2          wrong elements 0
+PASS  lookup  q-gt-k d64 full bhsd                     auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d64 full bhsd                     m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d64 full bhsd                     m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d64 full bhsd                     m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform q-gt-k d64 full bhsd                     auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d64 full bhsd                     m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d64 full bhsd                     m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d64 full bhsd                     m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric q-gt-k d64 full bhsd                     auto/auto-split        sigma 1  rms 2^-11.88  max err/bound 0.278  violations 0  nan 0  lse max err 7.18e-07 (0 bad)
+PASS  numeric q-gt-k d64 full bhsd                     m64n64/split3          sigma 1  rms 2^-11.89  max err/bound 0.288  violations 0  nan 0  lse max err 6.59e-07 (0 bad)
+PASS  numeric q-gt-k d64 full bhsd                     m128n64/1-pass         sigma 1  rms 2^-11.88  max err/bound 0.278  violations 0  nan 0  lse max err 7.18e-07 (0 bad)
+PASS  numeric q-gt-k d64 full bhsd                     m16n64/split2          sigma 1  rms 2^-12.00  max err/bound 0.288  violations 0  nan 0  lse max err 7.32e-07 (0 bad)
+PASS  numeric q-gt-k d64 full bhsd                     auto/auto-split        sigma 2  rms 2^-12.16  max err/bound 0.291  violations 0  nan 0  lse max err 4.07e-06 (0 bad)
+PASS  numeric q-gt-k d64 full bhsd                     m64n64/split3          sigma 2  rms 2^-12.17  max err/bound 0.291  violations 0  nan 0  lse max err 4.07e-06 (0 bad)
+PASS  numeric q-gt-k d64 full bhsd                     m128n64/1-pass         sigma 2  rms 2^-12.16  max err/bound 0.291  violations 0  nan 0  lse max err 4.07e-06 (0 bad)
+PASS  numeric q-gt-k d64 full bhsd                     m16n64/split2          sigma 2  rms 2^-12.21  max err/bound 0.291  violations 0  nan 0  lse max err 4.07e-06 (0 bad)
+PASS  nan-key q-gt-k d64 full bhsd                     auto/auto-split        wrong elements 0
+PASS  nan-key q-gt-k d64 full bhsd                     m64n64/split3          wrong elements 0
+PASS  nan-key q-gt-k d64 full bhsd                     m128n64/1-pass         wrong elements 0
+PASS  nan-key q-gt-k d64 full bhsd                     m16n64/split2          wrong elements 0
+PASS  lookup  q-gt-k d64 causal bshd                   auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d64 causal bshd                   m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d64 causal bshd                   m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d64 causal bshd                   m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform q-gt-k d64 causal bshd                   auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d64 causal bshd                   m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d64 causal bshd                   m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d64 causal bshd                   m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric q-gt-k d64 causal bshd                   auto/auto-split        sigma 1  rms 2^-12.12  max err/bound 0.429  violations 0  nan 0  lse max err 7.42e-07 (0 bad)
+PASS  numeric q-gt-k d64 causal bshd                   m64n64/split3          sigma 1  rms 2^-12.12  max err/bound 0.429  violations 0  nan 0  lse max err 6.57e-07 (0 bad)
+PASS  numeric q-gt-k d64 causal bshd                   m128n64/1-pass         sigma 1  rms 2^-12.12  max err/bound 0.429  violations 0  nan 0  lse max err 7.42e-07 (0 bad)
+PASS  numeric q-gt-k d64 causal bshd                   m16n64/split2          sigma 1  rms 2^-12.14  max err/bound 0.429  violations 0  nan 0  lse max err 9.49e-07 (0 bad)
+PASS  numeric q-gt-k d64 causal bshd                   auto/auto-split        sigma 2  rms 2^-12.24  max err/bound 0.355  violations 0  nan 0  lse max err 4.79e-06 (0 bad)
+PASS  numeric q-gt-k d64 causal bshd                   m64n64/split3          sigma 2  rms 2^-12.24  max err/bound 0.355  violations 0  nan 0  lse max err 3.58e-06 (0 bad)
+PASS  numeric q-gt-k d64 causal bshd                   m128n64/1-pass         sigma 2  rms 2^-12.24  max err/bound 0.355  violations 0  nan 0  lse max err 4.79e-06 (0 bad)
+PASS  numeric q-gt-k d64 causal bshd                   m16n64/split2          sigma 2  rms 2^-12.27  max err/bound 0.352  violations 0  nan 0  lse max err 4.79e-06 (0 bad)
+PASS  nan-key q-gt-k d64 causal bshd                   auto/auto-split        wrong elements 0
+PASS  nan-key q-gt-k d64 causal bshd                   m64n64/split3          wrong elements 0
+PASS  nan-key q-gt-k d64 causal bshd                   m128n64/1-pass         wrong elements 0
+PASS  nan-key q-gt-k d64 causal bshd                   m16n64/split2          wrong elements 0
+PASS  lookup  q-gt-k d128 full padded                  auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d128 full padded                  m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d128 full padded                  m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d128 full padded                  m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform q-gt-k d128 full padded                  auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d128 full padded                  m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d128 full padded                  m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d128 full padded                  m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric q-gt-k d128 full padded                  auto/auto-split        sigma 1  rms 2^-11.88  max err/bound 0.234  violations 0  nan 0  lse max err 9.39e-07 (0 bad)
+PASS  numeric q-gt-k d128 full padded                  m64n64/split3          sigma 1  rms 2^-11.90  max err/bound 0.234  violations 0  nan 0  lse max err 7.27e-07 (0 bad)
+PASS  numeric q-gt-k d128 full padded                  m128n64/1-pass         sigma 1  rms 2^-11.88  max err/bound 0.234  violations 0  nan 0  lse max err 9.39e-07 (0 bad)
+PASS  numeric q-gt-k d128 full padded                  m16n64/split2          sigma 1  rms 2^-11.97  max err/bound 0.223  violations 0  nan 0  lse max err 7.81e-07 (0 bad)
+PASS  numeric q-gt-k d128 full padded                  auto/auto-split        sigma 2  rms 2^-12.16  max err/bound 0.197  violations 0  nan 0  lse max err 7.33e-06 (0 bad)
+PASS  numeric q-gt-k d128 full padded                  m64n64/split3          sigma 2  rms 2^-12.16  max err/bound 0.197  violations 0  nan 0  lse max err 7.33e-06 (0 bad)
+PASS  numeric q-gt-k d128 full padded                  m128n64/1-pass         sigma 2  rms 2^-12.16  max err/bound 0.197  violations 0  nan 0  lse max err 7.33e-06 (0 bad)
+PASS  numeric q-gt-k d128 full padded                  m16n64/split2          sigma 2  rms 2^-12.21  max err/bound 0.178  violations 0  nan 0  lse max err 7.33e-06 (0 bad)
+PASS  nan-key q-gt-k d128 full padded                  auto/auto-split        wrong elements 0
+PASS  nan-key q-gt-k d128 full padded                  m64n64/split3          wrong elements 0
+PASS  nan-key q-gt-k d128 full padded                  m128n64/1-pass         wrong elements 0
+PASS  nan-key q-gt-k d128 full padded                  m16n64/split2          wrong elements 0
+PASS  lookup  q-gt-k d128 causal bcast                 auto/auto-split        mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d128 causal bcast                 m64n64/split3          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d128 causal bcast                 m128n64/1-pass         mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  lookup  q-gt-k d128 causal bcast                 m16n64/split2          mismatches 0 (first -1), lse 0, stray 0, status success
+PASS  uniform q-gt-k d128 causal bcast                 auto/auto-split        mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d128 causal bcast                 m64n64/split3          mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d128 causal bcast                 m128n64/1-pass         mismatches 0 (first -1), lse 0, status success
+PASS  uniform q-gt-k d128 causal bcast                 m16n64/split2          mismatches 0 (first -1), lse 0, status success
+PASS  numeric q-gt-k d128 causal bcast                 auto/auto-split        sigma 1  rms 2^-12.07  max err/bound 0.425  violations 0  nan 0  lse max err 8.34e-07 (0 bad)
+PASS  numeric q-gt-k d128 causal bcast                 m64n64/split3          sigma 1  rms 2^-12.07  max err/bound 0.425  violations 0  nan 0  lse max err 6.60e-07 (0 bad)
+PASS  numeric q-gt-k d128 causal bcast                 m128n64/1-pass         sigma 1  rms 2^-12.07  max err/bound 0.425  violations 0  nan 0  lse max err 8.34e-07 (0 bad)
+PASS  numeric q-gt-k d128 causal bcast                 m16n64/split2          sigma 1  rms 2^-12.10  max err/bound 0.425  violations 0  nan 0  lse max err 6.60e-07 (0 bad)
+PASS  numeric q-gt-k d128 causal bcast                 auto/auto-split        sigma 2  rms 2^-12.19  max err/bound 0.198  violations 0  nan 0  lse max err 5.19e-06 (0 bad)
+PASS  numeric q-gt-k d128 causal bcast                 m64n64/split3          sigma 2  rms 2^-12.19  max err/bound 0.198  violations 0  nan 0  lse max err 5.19e-06 (0 bad)
+PASS  numeric q-gt-k d128 causal bcast                 m128n64/1-pass         sigma 2  rms 2^-12.19  max err/bound 0.198  violations 0  nan 0  lse max err 5.19e-06 (0 bad)
+PASS  numeric q-gt-k d128 causal bcast                 m16n64/split2          sigma 2  rms 2^-12.22  max err/bound 0.198  violations 0  nan 0  lse max err 5.50e-06 (0 bad)
+PASS  nan-key q-gt-k d128 causal bcast                 auto/auto-split        wrong elements 0
+PASS  nan-key q-gt-k d128 causal bcast                 m64n64/split3          wrong elements 0
+PASS  nan-key q-gt-k d128 causal bcast                 m128n64/1-pass         wrong elements 0
+PASS  nan-key q-gt-k d128 causal bcast                 m16n64/split2          wrong elements 0
+437 checks, 0 failed
+========= ERROR SUMMARY: 0 errors

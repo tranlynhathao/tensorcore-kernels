@@ -1,0 +1,14 @@
+device: Tesla T4 (sm_75, 40 SMs), runtime 13000, driver 13000
+PASS  square 256                                   exercises the vector load path
+FAIL  square 256                                   auto                   65536 mismatches (first at row 0 col 0), 0 stray writes
+PASS  square 256                                   naive                  bit-exact
+FAIL  square 256                                   wmma                   65536 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  square 256                                   mma128x128             65536 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  square 256                                   mma128x256             65536 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  square 256                                   mma256x128             65536 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  square 256                                   mma64x64               65536 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  square 256                                   mma128x128w8           65536 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  square 256                                   mma128x128-noswizzle   65536 mismatches (first at row 0 col 0), 0 stray writes
+FAIL  square 256                                   mma128x128-1stage      65536 mismatches (first at row 0 col 0), 0 stray writes
+
+11 checks, 9 failed

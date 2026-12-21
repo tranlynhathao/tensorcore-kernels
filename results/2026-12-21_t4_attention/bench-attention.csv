@@ -1,0 +1,133 @@
+shape,impl,median_ms,tflops,kv_gbs,t_over_t_tck,note
+d64-s1k,tck,1.4094,24.38,23.8,1.000,
+d64-s1k,tck-1pass,1.4158,24.27,23.7,1.001,
+d64-s1k,sdpa-efficient,2.9864,11.51,11.2,2.112,
+d64-s1k,sdpa-math,26.6487,1.29,1.3,18.888,
+d64-s1k,sdpa-flash,,,,,No available kernel. Aborting execution.
+d64-s1k,flash-attn-1,3.1962,10.75,10.5,2.268,
+d64-s1k-causal,tck,0.7984,21.54,42.0,1.000,
+d64-s1k-causal,tck-1pass,0.7885,21.81,42.6,0.998,
+d64-s1k-causal,sdpa-efficient,1.5198,11.32,22.1,1.898,
+d64-s1k-causal,sdpa-math,32.5970,0.53,1.0,40.765,
+d64-s1k-causal,sdpa-flash,,,,,No available kernel. Aborting execution.
+d64-s1k-causal,flash-attn-1,1.9395,8.87,17.3,2.436,
+d64-s4k,tck,5.5316,24.85,6.1,1.000,
+d64-s4k,tck-1pass,5.5604,24.72,6.0,0.999,
+d64-s4k,sdpa-efficient,12.1876,11.28,2.8,2.201,
+d64-s4k,sdpa-math,102.4108,1.34,0.3,18.610,
+d64-s4k,sdpa-flash,,,,,No available kernel. Aborting execution.
+d64-s4k,flash-attn-1,12.5850,10.92,2.7,2.295,
+d64-s4k-causal,tck,2.5887,26.55,13.0,1.000,
+d64-s4k-causal,tck-1pass,2.5432,27.03,13.2,0.995,
+d64-s4k-causal,sdpa-efficient,5.4641,12.58,6.1,2.116,
+d64-s4k-causal,sdpa-math,129.4111,0.53,0.3,49.730,
+d64-s4k-causal,sdpa-flash,,,,,No available kernel. Aborting execution.
+d64-s4k-causal,flash-attn-1,4.9570,13.87,6.8,1.902,
+d64-s16k-causal,tck,10.8081,25.43,3.1,1.000,
+d64-s16k-causal,tck-1pass,10.8528,25.33,3.1,1.000,
+d64-s16k-causal,sdpa-efficient,24.7951,11.09,1.4,2.290,
+d64-s16k-causal,sdpa-math,,,,,score matrix above 4 GiB
+d64-s16k-causal,sdpa-flash,,,,,No available kernel. Aborting execution.
+d64-s16k-causal,flash-attn-1,19.5256,14.08,1.7,1.819,
+d128-s1k,tck,3.2399,21.21,20.7,1.000,
+d128-s1k,tck-1pass,3.1828,21.59,21.1,0.998,
+d128-s1k,sdpa-efficient,6.4086,10.72,10.5,2.001,
+d128-s1k,sdpa-math,34.8385,1.97,1.9,10.791,
+d128-s1k,sdpa-flash,,,,,No available kernel. Aborting execution.
+d128-s1k,flash-attn-1,7.9502,8.64,8.4,2.464,
+d128-s1k-causal,tck,1.8284,18.81,36.7,1.000,
+d128-s1k-causal,tck-1pass,1.7834,19.29,37.6,0.999,
+d128-s1k-causal,sdpa-efficient,3.3295,10.33,20.2,1.857,
+d128-s1k-causal,sdpa-math,40.6856,0.85,1.6,22.649,
+d128-s1k-causal,sdpa-flash,,,,,No available kernel. Aborting execution.
+d128-s1k-causal,flash-attn-1,4.5974,7.48,14.6,2.544,
+d128-s4k,tck,12.0096,22.89,5.6,1.000,
+d128-s4k,tck-1pass,12.0844,22.75,5.6,1.017,
+d128-s4k,sdpa-efficient,27.1190,10.14,2.5,2.250,
+d128-s4k,sdpa-math,129.3320,2.13,0.5,11.112,
+d128-s4k,sdpa-flash,,,,,No available kernel. Aborting execution.
+d128-s4k,flash-attn-1,30.1151,9.13,2.2,2.573,
+d128-s4k-causal,tck,6.4138,21.43,10.5,1.000,
+d128-s4k-causal,tck-1pass,6.4185,21.42,10.5,1.000,
+d128-s4k-causal,sdpa-efficient,13.8417,9.93,4.8,2.104,
+d128-s4k-causal,sdpa-math,154.0463,0.89,0.4,23.920,
+d128-s4k-causal,sdpa-flash,,,,,No available kernel. Aborting execution.
+d128-s4k-causal,flash-attn-1,16.2627,8.45,4.1,2.502,
+d128-s16k-causal,tck,21.8751,25.13,3.1,1.000,
+d128-s16k-causal,tck-1pass,21.9279,25.07,3.1,1.005,
+d128-s16k-causal,sdpa-efficient,49.6865,11.07,1.4,2.257,
+d128-s16k-causal,sdpa-math,,,,,score matrix above 4 GiB
+d128-s16k-causal,sdpa-flash,,,,,No available kernel. Aborting execution.
+d128-s16k-causal,flash-attn-1,57.8949,9.50,1.2,2.645,
+gqa32x8-s4k-causal,tck,6.3815,21.54,2.6,1.000,
+gqa32x8-s4k-causal,tck-1pass,6.1949,22.19,2.7,0.998,
+gqa32x8-s4k-causal,sdpa-efficient,13.9223,9.87,1.2,2.192,
+gqa32x8-s4k-causal,sdpa-math,156.0105,0.88,0.1,24.621,
+gqa32x8-s4k-causal,sdpa-flash,,,,,No available kernel. Aborting execution.
+gqa32x8-s4k-causal,flash-attn-1,16.2304,8.47,1.0,2.590,
+gqa32x8-b1-k1k,tck,0.0389,0.43,107.8,1.000,
+gqa32x8-b1-k1k,tck-1pass,0.0500,0.34,84.0,1.292,
+gqa32x8-b1-k1k,sdpa-efficient,0.1393,0.12,30.1,3.569,
+gqa32x8-b1-k1k,sdpa-math,0.6574,0.03,6.4,16.877,
+gqa32x8-b1-k1k,sdpa-flash,,,,,No available kernel. Aborting execution.
+gqa32x8-b1-k1k,flash-attn-1,0.1163,0.14,36.1,2.978,
+gqa32x8-b1-k4k,tck,0.1028,0.65,163.2,1.000,
+gqa32x8-b1-k4k,tck-1pass,0.1515,0.44,110.8,1.464,
+gqa32x8-b1-k4k,sdpa-efficient,0.3628,0.18,46.2,3.543,
+gqa32x8-b1-k4k,sdpa-math,2.5212,0.03,6.7,24.537,
+gqa32x8-b1-k4k,sdpa-flash,,,,,No available kernel. Aborting execution.
+gqa32x8-b1-k4k,flash-attn-1,0.3710,0.18,45.2,3.608,
+gqa32x8-b1-k16k,tck,0.2715,0.99,247.2,1.000,
+gqa32x8-b1-k16k,tck-1pass,0.5924,0.45,113.3,2.167,
+gqa32x8-b1-k16k,sdpa-efficient,1.2988,0.21,51.7,4.764,
+gqa32x8-b1-k16k,sdpa-math,8.1265,0.03,8.3,29.930,
+gqa32x8-b1-k16k,sdpa-flash,,,,,No available kernel. Aborting execution.
+gqa32x8-b1-k16k,flash-attn-1,1.1204,0.24,59.9,4.128,
+gqa32x8-b1-k64k,tck,1.0022,1.07,267.8,1.000,
+gqa32x8-b1-k64k,tck-1pass,2.4023,0.45,111.7,2.380,
+gqa32x8-b1-k64k,sdpa-efficient,5.0975,0.21,52.7,5.083,
+gqa32x8-b1-k64k,sdpa-math,32.5550,0.03,8.2,32.513,
+gqa32x8-b1-k64k,sdpa-flash,,,,,No available kernel. Aborting execution.
+gqa32x8-b1-k64k,flash-attn-1,4.4052,0.24,60.9,4.395,
+gqa32x8-b8-k4k,tck,0.5199,1.03,258.2,1.000,
+gqa32x8-b8-k4k,tck-1pass,0.5120,1.05,262.1,1.002,
+gqa32x8-b8-k4k,sdpa-efficient,2.3245,0.23,57.7,4.471,
+gqa32x8-b8-k4k,sdpa-math,16.1694,0.03,8.3,31.158,
+gqa32x8-b8-k4k,sdpa-flash,,,,,No available kernel. Aborting execution.
+gqa32x8-b8-k4k,flash-attn-1,2.3573,0.23,56.9,4.559,
+gqa32x8-b8-k16k,tck,1.9692,1.09,272.6,1.000,
+gqa32x8-b8-k16k,tck-1pass,1.9722,1.09,272.2,1.000,
+gqa32x8-b8-k16k,sdpa-efficient,9.1546,0.23,58.6,4.636,
+gqa32x8-b8-k16k,sdpa-math,64.3625,0.03,8.3,32.708,
+gqa32x8-b8-k16k,sdpa-flash,,,,,No available kernel. Aborting execution.
+gqa32x8-b8-k16k,flash-attn-1,9.0541,0.24,59.3,4.595,
+gqa32x8-b32-k4k,tck,2.0398,1.05,263.2,1.000,
+gqa32x8-b32-k4k,tck-1pass,2.0454,1.05,262.5,0.999,
+gqa32x8-b32-k4k,sdpa-efficient,8.0749,0.27,66.5,3.964,
+gqa32x8-b32-k4k,sdpa-math,64.9482,0.03,8.3,31.779,
+gqa32x8-b32-k4k,sdpa-flash,,,,,No available kernel. Aborting execution.
+gqa32x8-b32-k4k,flash-attn-1,9.2388,0.23,58.1,4.524,
+mha32-b1-k4k,tck,0.3328,0.20,201.7,1.000,
+mha32-b1-k4k,tck-1pass,0.3335,0.20,201.2,1.000,
+mha32-b1-k4k,sdpa-efficient,0.3900,0.17,172.1,1.173,
+mha32-b1-k4k,sdpa-math,2.5302,0.03,26.5,7.601,
+mha32-b1-k4k,sdpa-flash,,,,,No available kernel. Aborting execution.
+mha32-b1-k4k,flash-attn-1,0.3707,0.18,181.0,1.110,
+mha32-b1-k16k,tck,1.2575,0.21,213.5,1.000,
+mha32-b1-k16k,tck-1pass,1.2578,0.21,213.4,1.000,
+mha32-b1-k16k,sdpa-efficient,1.4028,0.19,191.4,1.143,
+mha32-b1-k16k,sdpa-math,9.7571,0.03,27.5,7.771,
+mha32-b1-k16k,sdpa-flash,,,,,No available kernel. Aborting execution.
+mha32-b1-k16k,flash-attn-1,1.3844,0.19,193.9,1.122,
+mha16-d64-b8-k4k,tck,0.5098,0.26,263.3,1.000,
+mha16-d64-b8-k4k,tck-1pass,0.5097,0.26,263.3,1.000,
+mha16-d64-b8-k4k,sdpa-efficient,0.9155,0.15,146.6,1.796,
+mha16-d64-b8-k4k,sdpa-math,4.1516,0.03,32.3,8.162,
+mha16-d64-b8-k4k,sdpa-flash,,,,,No available kernel. Aborting execution.
+mha16-d64-b8-k4k,flash-attn-1,0.7381,0.18,181.8,1.436,
+gqa32x8-b4-q4-k4k,tck,0.2847,3.77,235.7,1.000,
+gqa32x8-b4-q4-k4k,tck-1pass,0.2792,3.85,240.4,1.000,
+gqa32x8-b4-q4-k4k,sdpa-efficient,1.1489,0.93,58.4,4.085,
+gqa32x8-b4-q4-k4k,sdpa-math,8.9688,0.12,7.5,31.827,
+gqa32x8-b4-q4-k4k,sdpa-flash,,,,,No available kernel. Aborting execution.
+gqa32x8-b4-q4-k4k,flash-attn-1,1.3578,0.79,49.4,4.820,

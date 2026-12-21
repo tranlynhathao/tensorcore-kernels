@@ -1,0 +1,467 @@
+========= COMPUTE-SANITIZER
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (48,0,0) in block (0,0,0)
+=========     Access to 0x79cc5d00b900 is out of bounds
+=========     and is 1 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (49,0,0) in block (0,0,0)
+=========     Access to 0x79cc5d00b910 is out of bounds
+=========     and is 17 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (50,0,0) in block (0,0,0)
+=========     Access to 0x79cc5d00b920 is out of bounds
+=========     and is 33 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (51,0,0) in block (0,0,0)
+=========     Access to 0x79cc5d00b930 is out of bounds
+=========     and is 49 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (52,0,0) in block (0,0,0)
+=========     Access to 0x79cc5d00b940 is out of bounds
+=========     and is 65 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (53,0,0) in block (0,0,0)
+=========     Access to 0x79cc5d00b950 is out of bounds
+=========     and is 81 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (54,0,0) in block (0,0,0)
+=========     Access to 0x79cc5d00b960 is out of bounds
+=========     and is 97 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (55,0,0) in block (0,0,0)
+=========     Access to 0x79cc5d00b970 is out of bounds
+=========     and is 113 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (48,0,0) in block (1,0,0)
+=========     Access to 0x79cc5d00b900 is out of bounds
+=========     and is 1 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (49,0,0) in block (1,0,0)
+=========     Access to 0x79cc5d00b910 is out of bounds
+=========     and is 17 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (50,0,0) in block (1,0,0)
+=========     Access to 0x79cc5d00b920 is out of bounds
+=========     and is 33 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (51,0,0) in block (1,0,0)
+=========     Access to 0x79cc5d00b930 is out of bounds
+=========     and is 49 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (52,0,0) in block (1,0,0)
+=========     Access to 0x79cc5d00b940 is out of bounds
+=========     and is 65 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (53,0,0) in block (1,0,0)
+=========     Access to 0x79cc5d00b950 is out of bounds
+=========     and is 81 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (54,0,0) in block (1,0,0)
+=========     Access to 0x79cc5d00b960 is out of bounds
+=========     and is 97 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (55,0,0) in block (1,0,0)
+=========     Access to 0x79cc5d00b970 is out of bounds
+=========     and is 113 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (48,0,0) in block (2,0,0)
+=========     Access to 0x79cc5d00b900 is out of bounds
+=========     and is 1 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (49,0,0) in block (2,0,0)
+=========     Access to 0x79cc5d00b910 is out of bounds
+=========     and is 17 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (50,0,0) in block (2,0,0)
+=========     Access to 0x79cc5d00b920 is out of bounds
+=========     and is 33 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (51,0,0) in block (2,0,0)
+=========     Access to 0x79cc5d00b930 is out of bounds
+=========     and is 49 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (52,0,0) in block (2,0,0)
+=========     Access to 0x79cc5d00b940 is out of bounds
+=========     and is 65 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (53,0,0) in block (2,0,0)
+=========     Access to 0x79cc5d00b950 is out of bounds
+=========     and is 81 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (54,0,0) in block (2,0,0)
+=========     Access to 0x79cc5d00b960 is out of bounds
+=========     and is 97 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Invalid __global__ read of size 16 bytes
+=========     at __ldg(const uint4 *)+0x2810 in sm_32_intrinsics.hpp:131
+=========     by thread (55,0,0) in block (2,0,0)
+=========     Access to 0x79cc5d00b970 is out of bounds
+=========     and is 113 bytes after the nearest allocation at 0x79cc5d009600 of size 8,960 bytes
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(const __half *, long, int) (instance 1)]::operator ()(const __half *, long, int) const+0x2810 in attention.cu:169
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)::[lambda(int) (instance 2)]::operator ()(int) const+0x2680 in attention.cu:173
+=========         Device Frame: void tck::detail::<unnamed>::attn_fwd_kernel<tck::detail::<unnamed>::AttnConfig<(int)64, (int)128, (int)64, (int)8, (int)1, (int)2>, (bool)0, (bool)0>(tck::detail::AttnParams)+0x2680 in attention.cu:364
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: cuLaunchKernel [0x39f164] in libcuda.so.1
+=========         Host Frame:  [0x1376c] in libcudart.so.13
+=========         Host Frame: cudaLaunchKernel [0x745b7] in libcudart.so.13
+=========         Host Frame: cudaError tck::detail::(anonymous namespace)::launch_cfg<tck::detail::(anonymous namespace)::AttnConfig<64, 128, 64, 8, 1, 2> >(tck::detail::AttnParams const&, bool, CUstream_st*) [0x14441] in tck_test_attention
+=========         Host Frame: tck::detail::launch_attention(tck::detail::AttnParams const&, tck::AttnAlgo, int, bool, CUstream_st*) [0x13f3a] in tck_test_attention
+=========         Host Frame: tck::attention(tck::AttentionArgs const&, CUstream_st*, tck::AttentionOptions const&) [0x12039] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6be0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+========= Program hit cudaErrorLaunchFailure (error 719) due to "unspecified launch failure" on CUDA API call to cudaDeviceSynchronize.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: (anonymous namespace)::call((anonymous namespace)::Problem const&, (anonymous namespace)::Run const&, (anonymous namespace)::Mode const&, (anonymous namespace)::DevBuf<char>**) [0x6bf0] in tck_test_attention
+=========         Host Frame: (anonymous namespace)::run_case((anonymous namespace)::Case const&, long, bool, (anonymous namespace)::Layout, bool) [0xa72c] in tck_test_attention
+=========         Host Frame: main [0x3953] in tck_test_attention
+========= 
+/tmp/tmp.3vUzc550eW/key-tail-overread/tests/test_attention.cu:493: cudaDeviceSynchronize() failed: unspecified launch failure
+device: Tesla T4 (sm_75)
+========= Target application returned an error
+========= ERROR SUMMARY: 25 errors
