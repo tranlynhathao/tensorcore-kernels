@@ -25,6 +25,7 @@ setup(
     name="tck",
     version="0.1.0",
     description="Hand-written tensor-core kernels (CUDA C++) for PyTorch",
+    license="MIT",
     packages=["tck"],
     ext_modules=[
         CUDAExtension(

@@ -243,3 +243,8 @@ python3 scripts/summarize.py results/t4      # Markdown tables from the CSVs
 | `docs/` | design notes and optimization logs of both kernels |
 | `.github/workflows/` | CI: compiles everything for sm_75 with warnings as errors, and fails on register spills outside one measured, listed exception (no GPU on the runners) |
 | `results/` | logs and CSVs of each T4 run |
+
+## License
+
+MIT, see [LICENSE](LICENSE). `scripts/build_flash_attn1.sh` downloads FlashAttention 1.0.9
+(BSD 3-Clause) to build a benchmark baseline; none of its code is part of this repository.
